@@ -65,7 +65,7 @@ Metadata declares architecture-only maturity with empty implemented domain capab
 
 ## Intended evidence
 
-Every future domain artefact will carry the platform's common provenance envelope, its source and environment digests, its confidentiality compartment and its explicit verification boundary. None of the planned record schemas is registered or qualified by this foundation.
+Every future domain artefact will carry the platform's common provenance envelope, its source and environment digests, its confidentiality compartment and its explicit verification boundary. Its three record schemas are hosted with golden witnesses; that is structural qualification of the wire bytes, not runtime evidence.
 
 ## Documentation and support
 

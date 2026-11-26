@@ -36,6 +36,7 @@ from flow_schemas import (
     HOSTED_SCHEMA_IDS,
     MAX_BYTES,
     MAX_DEPTH,
+    OPERATION_PROFILE_SCHEMA_ID,
     ROOT,
     SCHEMA_TABLE,
     URI_PREFIX,
@@ -97,6 +98,7 @@ def test_every_pinned_file_is_its_pinned_bytes() -> None:
         ENVELOPE_SCHEMA_ID,
         ENTITY_REFERENCE_SCHEMA_ID,
         AUTONOMY_ENVELOPE_SCHEMA_ID,
+        OPERATION_PROFILE_SCHEMA_ID,
         EMT_SCHEMA_ID,
     }
     assert all(
@@ -493,7 +495,11 @@ def test_the_tool_runs_as_a_program(tmp_path: Path) -> None:
 
 def test_every_hosted_schema_has_its_golden_cases() -> None:
     """Each hosted schema id has a golden file, and the table hosts exactly these schemas."""
-    assert HOSTED_SCHEMA_IDS == ("circuit_flow.run_plan.v1", "circuit_flow.run_observation.v1")
+    assert HOSTED_SCHEMA_IDS == (
+        "circuit_flow.run_plan.v1",
+        "circuit_flow.run_observation.v1",
+        "circuit_flow.design_step_learning_record.v1",
+    )
     for schema_id in HOSTED_SCHEMA_IDS:
         golden = Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json"
         assert json.loads(golden.read_text(encoding="utf-8"))["schema_id"] == schema_id

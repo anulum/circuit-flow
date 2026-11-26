@@ -34,12 +34,12 @@ Foundation qualification is in progress.
 - **Copyleft and secret exclusions.** Copyleft-quarantined artefacts are never eligible for model training, and secret-bearing captures stay confined to their confidential enclave by default.
 - **Seven closed withdrawal causes.** At each custody watermark, transitive lineage queries halt affected datasets and model slots when a source is withdrawn — including expired non-disclosure agreements, poisoned inputs, licence revocations or newly added text-and-data-mining reservations.
 
-## Planned record schemas
+## Record schemas
 
 - `circuit_flow.run_plan.v1`
 - `circuit_flow.run_observation.v1`
 - `circuit_flow.design_step_learning_record.v1`
 
-These are planned identifiers. None of them is registered or qualified here.
+All three are hosted here as digest-pinned wire schemas with golden witnesses. That is structural qualification only, as the repository's validation statement says; no dispatch, quarantine, custody or withdrawal runtime is qualified.
 
 Read [validation tooling](validation-tooling.md) for the executable repository interfaces.

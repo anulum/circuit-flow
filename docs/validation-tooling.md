@@ -80,7 +80,8 @@ The local pre-commit configuration runs native Ruff and NumPy docstrings, format
 copy those schemas may refer to: its path, its SHA-256 and the ids its `$ref` targets may name. Each file is checked
 against its pin before use and must carry `urn:gotm:schema:<id>` as its `$id`; the offline registry holds exactly the
 table's resources under those ids, so no reference is fetched. The vendor copies in `schemas/vendor/` (the common
-envelope, the entity reference and the design-loop autonomy envelope from CIRCUIT-CORE, and the evidence manifest
+envelope, the entity reference, the operation profile and the design-loop autonomy envelope from CIRCUIT-CORE, and
+the evidence manifest
 schema) are byte-identical to CIRCUIT-CORE at `65b7ecf`. The hosted schemas are:
 
 - `circuit_flow.run_plan.v1`, the step graph a flow dispatches: each step's operation profile by digest, its
@@ -95,6 +96,13 @@ schema) are byte-identical to CIRCUIT-CORE at `65b7ecf`. The hosted schemas are:
   execution locality with its attestation or cloud transfer, times, usage and any fall-back to the no-model
   implementation. A later attempt always names the attempt it resumes, resuming a physical step needs a person's
   reconciliation approval, compartment-D work runs only in the enclave and cloud compute carries no C or D data.
+- `circuit_flow.design_step_learning_record.v1`, the learning record of one executed step: its observation, operation and learning role,
+  input and output digests, tools and model, operator with its data-classed context bundle, generating envelope,
+  egress, verifier verdicts and failure locus, the seven rights fields with the compartment that decides the data
+  class, the custody key or the reason bytes are not ingested, the design family or device, benchmark membership,
+  the never-train and secret-bearing marks and, on a successor, a withdrawal with one of seven causes. Compartment C
+  is never trained on or ingested, compartment D trains only into an adapter bound to one technology profile, and
+  secret-bearing, C and D material never leaves.
 
 Validate one record file against one hosted schema:
 
@@ -106,7 +114,7 @@ help option, and it reads at most one byte beyond the 4 MiB bound. A parse failu
 the root; a schema failure names its keyword and its keyword path through the pinned schemas.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact
-issues it yields: 8 admitted forms and 37 refusals for the run plan, 11 and 33 for the run observation. A valid record is structurally admissible only:
+issues it yields: 8 admitted forms and 37 refusals for the run plan, 11 and 33 for the run observation, 16 and 48 for the design-step learning record. A valid record is structurally admissible only:
 acyclicity, step references, verifier eligibility and the study's same-items rule are domain checks.
 
 ::: flow_schemas

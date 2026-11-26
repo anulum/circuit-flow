@@ -28,9 +28,13 @@ LOCK_SHA256 = "9b9cb086dec220f7f6c8afa125b175ca3c7463d9e3e9350c6168475baaf40b9b"
 MAX_INPUT_BYTES = 1_048_576
 #: The record schemas this repository owns and byte-hosts with passing golden witnesses: structural
 #: qualification of the wire bytes, not runtime evidence.
-QUALIFIED_OWNED_SCHEMA_IDS = ("circuit_flow.run_plan.v1", "circuit_flow.run_observation.v1")
+QUALIFIED_OWNED_SCHEMA_IDS = (
+    "circuit_flow.run_plan.v1",
+    "circuit_flow.run_observation.v1",
+    "circuit_flow.design_step_learning_record.v1",
+)
 #: The record schemas this repository still plans to own and byte-host, in contract order.
-PLANNED_OWNED_SCHEMA_IDS = ("circuit_flow.design_step_learning_record.v1",)
+PLANNED_OWNED_SCHEMA_IDS: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)

@@ -1,0 +1,1323 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_flow.design_step_learning_record.v1",
+  "title": "circuit_flow.design_step_learning_record.v1",
+  "description": "The learning record of one executed run-plan step: the observed attempt, the operation profile and its learning role, the input and output digests, the tools and any model, the operator agent with its harness and the data-classed operator-context bundle that every AI step records, the generating autonomy envelope of a model-produced or self-play step, any outward payload, every verifier's verdict pinned by its digest, the failure locus that a failed step keeps, the seven rights fields with the compartment that decides the data class, the custody key, kind and model data class or the reason the bytes are not ingested, the design family with its canonical form or the lab or fab device, public-benchmark membership, the never-train and secret-bearing marks, external provenance and, on a successor, a withdrawal with one of seven causes. The custody's model data class is the rights' data class; a C or D right is in the envelope's compartments; material without output-training or derivative-weight rights is never trained on; permissive public material carries no text-and-data-mining reservation, while our own standing reservation does not stop training; a context bundle never lowers the step's class. Compartment C is never trained on and never ingested; compartment D trains only into an adapter bound to one technology profile; benchmark and secret-bearing material is never trained on; secret-bearing material and compartments C and D never leave. The inputs and outputs equal the observation's; a record never asserts a verdict its verifier did not return; a failed observation keeps its locus; a withdrawal successor equals its predecessor except the withdrawal and the lineage, and a withdrawn record has no further successor; the family assignment, the canonical-form merge, near-duplicate checking, data-class inheritance across ancestors (lowered only by a person's in-enclave release review), the transitive withdrawal query and custody's one-digest rule are domain rules the schema does not check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "run_observation_ref",
+    "operation_profile_ref",
+    "learning_role",
+    "inputs",
+    "outputs",
+    "tools",
+    "verifier_verdicts",
+    "rights",
+    "custody",
+    "family",
+    "public_benchmark_sets",
+    "never_train",
+    "secret_bearing"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_flow.design_step_learning_record"
+                },
+                "lineage": {
+                  "enum": [
+                    "original",
+                    "successor"
+                  ]
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_flow.design_step_learning_record.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run_observation_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_flow.run_observation"
+            }
+          }
+        }
+      ]
+    },
+    "operation_profile_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.operation_profile"
+            }
+          }
+        }
+      ]
+    },
+    "learning_role": {
+      "$ref": "urn:gotm:schema:circuit_core.operation_profile.v1#/properties/learning_role"
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "input_id",
+          "digest"
+        ],
+        "properties": {
+          "input_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "output_kind",
+          "digest"
+        ],
+        "properties": {
+          "output_kind": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+          },
+          "digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tool_ref",
+          "version"
+        ],
+        "properties": {
+          "tool_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_model_ref",
+        "adapter_ref"
+      ],
+      "properties": {
+        "base_model_ref": {
+          "allOf": [
+            {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "adapter_ref": {
+          "oneOf": [
+            {
+              "allOf": [
+                {
+                  "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                },
+                {
+                  "properties": {
+                    "digest": {
+                      "type": "string"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "state",
+                "reason"
+              ],
+              "properties": {
+                "state": {
+                  "const": "absent"
+                },
+                "reason": {
+                  "enum": [
+                    "no_adapter"
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "operator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "model_identity",
+        "version",
+        "harness_digest"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "model_identity": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+        },
+        "harness_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "operator_context_bundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "digest",
+        "data_class"
+      ],
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "data_class": {
+          "enum": [
+            "licensed_public",
+            "pilot",
+            "internal_exception"
+          ]
+        }
+      }
+    },
+    "generating_envelope_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.design_loop_autonomy_envelope"
+            }
+          }
+        }
+      ]
+    },
+    "egress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "payload_digest",
+        "payload_data_class"
+      ],
+      "properties": {
+        "payload_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "payload_data_class": {
+          "enum": [
+            "licensed_public",
+            "pilot"
+          ]
+        }
+      }
+    },
+    "verifier_verdicts": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "verifier_ref",
+          "verdict"
+        ],
+        "properties": {
+          "verifier_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  }
+                }
+              }
+            ]
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail",
+              "no_verdict"
+            ]
+          }
+        }
+      }
+    },
+    "failure_locus": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "domain",
+        "locus"
+      ],
+      "properties": {
+        "domain": {
+          "enum": [
+            "drc",
+            "lvs",
+            "sta",
+            "spice",
+            "fdtd",
+            "shmoo",
+            "other"
+          ]
+        },
+        "locus": {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+        }
+      }
+    },
+    "rights": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "spdx_expression",
+        "weight_and_output_terms_digest",
+        "tdm_opted_out",
+        "data_class",
+        "commercial_use_permitted",
+        "derivative_weights_permitted",
+        "output_training_permitted",
+        "compartment"
+      ],
+      "properties": {
+        "spdx_expression": {
+          "$ref": "urn:gotm:schema:circuit_core.operation_profile.v1#/properties/tool_bindings/items/properties/spdx_licence"
+        },
+        "weight_and_output_terms_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "tdm_opted_out": {
+          "type": "boolean"
+        },
+        "data_class": {
+          "enum": [
+            "licensed_public",
+            "pilot",
+            "internal_exception",
+            "quarantined_c"
+          ]
+        },
+        "commercial_use_permitted": {
+          "type": "boolean"
+        },
+        "derivative_weights_permitted": {
+          "type": "boolean"
+        },
+        "output_training_permitted": {
+          "type": "boolean"
+        },
+        "compartment": {
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "compartment_id": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "compartment": {
+                "const": "A"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data_class": {
+                "const": "pilot"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "compartment": {
+                "const": "B"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data_class": {
+                "const": "licensed_public"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "compartment": {
+                "const": "C"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data_class": {
+                "const": "quarantined_c"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "compartment": {
+                "const": "D"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "data_class": {
+                "const": "internal_exception"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "compartment": {
+                "const": "D"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "compartment_id"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "compartment_id"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "custody": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "content_digest",
+            "kind",
+            "model_data_class"
+          ],
+          "properties": {
+            "content_digest": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "kind": {
+              "enum": [
+                "training_corpus",
+                "split",
+                "corpus"
+              ]
+            },
+            "model_data_class": {
+              "enum": [
+                "licensed_public",
+                "pilot",
+                "internal_exception"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "state",
+            "reason"
+          ],
+          "properties": {
+            "state": {
+              "const": "absent"
+            },
+            "reason": {
+              "enum": [
+                "secret_bearing_enclave_only",
+                "compartment_c_not_ingested"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "family": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "design_family_id"
+          ],
+          "properties": {
+            "design_family_id": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "canonical": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "form",
+                "digest"
+              ],
+              "properties": {
+                "form": {
+                  "enum": [
+                    "aig_hash",
+                    "eqy_equivalence_class"
+                  ]
+                },
+                "digest": {
+                  "type": "string",
+                  "pattern": "^sha256:[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wafer_lot_or_device_id"
+          ],
+          "properties": {
+            "wafer_lot_or_device_id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            }
+          }
+        }
+      ]
+    },
+    "public_benchmark_sets": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "set_id",
+          "version",
+          "content_digest"
+        ],
+        "properties": {
+          "set_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+          },
+          "content_digest": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "never_train": {
+      "type": "boolean"
+    },
+    "secret_bearing": {
+      "type": "boolean"
+    },
+    "external_provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_class",
+        "poisoning_screen_required"
+      ],
+      "properties": {
+        "source_class": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "poisoning_screen_required": {
+          "const": true
+        }
+      }
+    },
+    "d_adapter_technology_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_technology.technology_profile"
+            }
+          }
+        }
+      ]
+    },
+    "withdrawal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cause",
+        "custody_ingest_seq"
+      ],
+      "properties": {
+        "cause": {
+          "enum": [
+            "poison",
+            "sealed_family_leak",
+            "licence_revoked_or_narrowed",
+            "nda_ended",
+            "erasure_request",
+            "tdm_reservation_added",
+            "intake_error"
+          ]
+        },
+        "custody_ingest_seq": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,17})$"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "compartment": {
+                "const": "C"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "never_train": {
+            "const": true
+          },
+          "rights": {
+            "properties": {
+              "output_training_permitted": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "compartment": {
+                    "const": "C"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "secret_bearing": {
+                "const": false
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "custody": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "reason": {
+                "const": "compartment_c_not_ingested"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "custody": {
+            "not": {
+              "properties": {
+                "reason": {
+                  "const": "compartment_c_not_ingested"
+                }
+              },
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "secret_bearing": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "never_train": {
+            "const": true
+          },
+          "custody": {
+            "required": [
+              "state"
+            ],
+            "properties": {
+              "reason": {
+                "const": "secret_bearing_enclave_only"
+              }
+            }
+          }
+        },
+        "not": {
+          "required": [
+            "egress"
+          ]
+        }
+      },
+      "else": {
+        "properties": {
+          "custody": {
+            "not": {
+              "properties": {
+                "reason": {
+                  "const": "secret_bearing_enclave_only"
+                }
+              },
+              "required": [
+                "reason"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "never_train": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "custody": {
+            "not": {
+              "properties": {
+                "kind": {
+                  "const": "training_corpus"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "public_benchmark_sets": {
+            "minItems": 1
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "never_train": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "compartment": {
+                    "const": "D"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "never_train": {
+                "const": false
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "required": [
+          "d_adapter_technology_ref"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "d_adapter_technology_ref"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "compartment": {
+                "enum": [
+                  "C",
+                  "D"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "egress"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "operator"
+        ]
+      },
+      "then": {
+        "required": [
+          "operator_context_bundle"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "operator_context_bundle"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "model"
+        ]
+      },
+      "then": {
+        "required": [
+          "generating_envelope_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "verifier_verdicts": {
+            "contains": {
+              "properties": {
+                "verdict": {
+                  "const": "fail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "failure_locus"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "envelope": {
+            "properties": {
+              "kind": {
+                "properties": {
+                  "lineage": {
+                    "const": "successor"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "withdrawal"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "withdrawal"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "data_class": {
+                    "const": "licensed_public"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "custody": {
+                "required": [
+                  "model_data_class"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "custody": {
+            "properties": {
+              "model_data_class": {
+                "const": "licensed_public"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "data_class": {
+                    "const": "pilot"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "custody": {
+                "required": [
+                  "model_data_class"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "custody": {
+            "properties": {
+              "model_data_class": {
+                "const": "pilot"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "allOf": [
+          {
+            "properties": {
+              "rights": {
+                "properties": {
+                  "data_class": {
+                    "const": "internal_exception"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "properties": {
+              "custody": {
+                "required": [
+                  "model_data_class"
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "then": {
+        "properties": {
+          "custody": {
+            "properties": {
+              "model_data_class": {
+                "const": "internal_exception"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "compartment": {
+                "const": "C"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "envelope": {
+            "properties": {
+              "data_classification": {
+                "properties": {
+                  "compartments": {
+                    "contains": {
+                      "const": "C"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "compartment": {
+                "const": "D"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "envelope": {
+            "properties": {
+              "data_classification": {
+                "properties": {
+                  "compartments": {
+                    "contains": {
+                      "const": "D"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "anyOf": [
+              {
+                "properties": {
+                  "output_training_permitted": {
+                    "const": false
+                  }
+                }
+              },
+              {
+                "properties": {
+                  "derivative_weights_permitted": {
+                    "const": false
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "never_train": {
+            "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "compartment": {
+                "const": "B"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "tdm_opted_out": {
+                "const": false
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "operator_context_bundle"
+        ],
+        "properties": {
+          "operator_context_bundle": {
+            "properties": {
+              "data_class": {
+                "const": "internal_exception"
+              }
+            },
+            "required": [
+              "data_class"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "data_class": {
+                "enum": [
+                  "internal_exception",
+                  "quarantined_c"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "operator_context_bundle"
+        ],
+        "properties": {
+          "operator_context_bundle": {
+            "properties": {
+              "data_class": {
+                "const": "pilot"
+              }
+            },
+            "required": [
+              "data_class"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rights": {
+            "properties": {
+              "data_class": {
+                "not": {
+                  "const": "licensed_public"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

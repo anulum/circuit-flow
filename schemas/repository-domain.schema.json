@@ -24,9 +24,7 @@
       "const": "SC-NEUROMORPHIC-COMPUTING-SYSTEMS"
     },
     "planned_owned_schema_ids": {
-      "const": [
-        "circuit_flow.design_step_learning_record.v1"
-      ]
+      "const": []
     },
     "public_remote": {
       "const": "https://github.com/anulum/circuit-flow"
@@ -34,7 +32,8 @@
     "qualified_owned_schema_ids": {
       "const": [
         "circuit_flow.run_plan.v1",
-        "circuit_flow.run_observation.v1"
+        "circuit_flow.run_observation.v1",
+        "circuit_flow.design_step_learning_record.v1"
       ]
     },
     "repository_name": {

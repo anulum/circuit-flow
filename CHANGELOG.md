@@ -16,6 +16,21 @@ Repository foundation and validation tooling are being prepared. There is no rel
 
 ### Added
 
+- The design-step learning record wire schema `circuit_flow.design_step_learning_record.v1`: the learning record of one executed run-plan
+  step, with its observation, operation and learning role, input and output digests, tools and model, the operator
+  agent with its harness and data-classed context bundle, the generating autonomy envelope of a model-produced step,
+  any outward payload, every verifier's verdict pinned by digest, the failure locus a failed verdict keeps, the seven
+  rights fields with the compartment that decides the data class, the custody key, kind and model data class or the
+  reason the bytes are not ingested, the design family with its canonical form or the lab or fab device,
+  public-benchmark membership, the never-train and secret-bearing marks, external provenance and, on a successor, a
+  withdrawal with one of seven causes. Compartment C is never trained on or ingested, compartment D trains only into
+  an adapter bound to one technology profile, benchmark and secret-bearing material is never trained on, and
+  secret-bearing, C and D material never leaves. The custody's class is the rights' class, C and D rights sit in
+  the envelope's compartments, material without training rights is never trained on, permissive public material
+  carries no TDM reservation while our own does not stop training, and a context bundle never lowers the step's
+  class. Sixty-four golden cases witness it; with it every record schema
+  this repository planned is hosted and qualified, and the architecture document and README no longer call them
+  planned.
 - The run observation wire schema `circuit_flow.run_observation.v1`: the content-addressed receipt of one attempt of one run-plan
   step, with its outcome, its idempotency key (inputs by id and digest, operation digest, environment digest), the
   outputs of a completed attempt or the quarantined partial outputs of any other, checkpoints, the attempt it
