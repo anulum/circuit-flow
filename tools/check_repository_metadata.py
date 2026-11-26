@@ -26,9 +26,11 @@ PROFILE_SHA256 = "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf877430090
 STANDARD_SHA256 = "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
 LOCK_SHA256 = "9b9cb086dec220f7f6c8afa125b175ca3c7463d9e3e9350c6168475baaf40b9b"
 MAX_INPUT_BYTES = 1_048_576
-#: The three record schemas this repository plans to own and byte-host, in contract order.
+#: The record schemas this repository owns and byte-hosts with passing golden witnesses: structural
+#: qualification of the wire bytes, not runtime evidence.
+QUALIFIED_OWNED_SCHEMA_IDS = ("circuit_flow.run_plan.v1",)
+#: The record schemas this repository still plans to own and byte-host, in contract order.
 PLANNED_OWNED_SCHEMA_IDS = (
-    "circuit_flow.run_plan.v1",
     "circuit_flow.run_observation.v1",
     "circuit_flow.design_step_learning_record.v1",
 )
@@ -121,7 +123,7 @@ def repository_schema() -> dict[str, object]:
         "evidence_maturity": {"const": "architecture_only"},
         "capabilities": empty,
         "claims": empty,
-        "qualified_owned_schema_ids": empty,
+        "qualified_owned_schema_ids": {"const": list(QUALIFIED_OWNED_SCHEMA_IDS)},
         "domain_runtime_dependencies": empty,
         "planned_owned_schema_ids": {"const": list(PLANNED_OWNED_SCHEMA_IDS)},
         "validation_profile": {
@@ -157,7 +159,7 @@ def _selected_metadata() -> dict[str, object]:
         "evidence_maturity": "architecture_only",
         "capabilities": [],
         "claims": [],
-        "qualified_owned_schema_ids": [],
+        "qualified_owned_schema_ids": list(QUALIFIED_OWNED_SCHEMA_IDS),
         "domain_runtime_dependencies": [],
         "planned_owned_schema_ids": list(PLANNED_OWNED_SCHEMA_IDS),
         "validation_profile": {

@@ -1,0 +1,642 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_flow.run_plan.v1",
+  "title": "circuit_flow.run_plan.v1",
+  "description": "A run plan: the step graph a flow dispatches, each step binding an operation profile by its digest, its implementation (the no-model one or a model slot), the steps it depends on, its inputs (sealed bytes by digest, or an output of an earlier step), its sandbox resource limits and whether it is a required deterministic verifier; the autonomy envelope the plan runs inside and, for a model-assisted plan, the one hosted model the job uses, in the envelope's own hosted-model form; a plan over compartment-D data gives every step no network; for a promotion study, the plan's arm and, for the deterministic reference, its reference kind, its per-item caps and, for a recorded human procedure, the sessions declared before the freeze; and for a merge of sibling design views, the views and the verifier steps re-executed on the merged output. A no-model plan runs every step through its no-model implementation; a model-assisted plan has at least one model step; a required verifier runs no model; the deterministic reference is a no-model plan and the model arms are model-assisted. A plan never names its admission: the admission record decides an operation request that names this plan's digest, so naming it here would make each digest depend on the other. The plan is admitted by such a record, and each step's dispatch checks a current admission. An acyclic graph, unique step ids, dependencies and input steps that name earlier steps, re-verified steps that are exactly the plan's required verifiers and run on the merged output, a model step whose operation profile has a model slot, a required verifier whose profile is eligible for signoff, the reference measured on the same sealed items in the same look as the arms it is compared with, a promoted model that beats it under the frozen intersection-union rule, and sibling branches that never overwrite one another are domain rules the schema does not check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "design_ref",
+    "run_profile",
+    "autonomy_envelope_ref",
+    "steps"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_flow.run_plan"
+                },
+                "lineage": {
+                  "enum": [
+                    "original",
+                    "successor"
+                  ]
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_flow.run_plan.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "design_ref": {
+      "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+    },
+    "run_profile": {
+      "enum": [
+        "no_model",
+        "model_assisted"
+      ]
+    },
+    "autonomy_envelope_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.design_loop_autonomy_envelope"
+            }
+          }
+        }
+      ]
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "step_id",
+          "operation_profile_ref",
+          "implementation",
+          "depends_on",
+          "inputs",
+          "resource_limits",
+          "required_verifier"
+        ],
+        "properties": {
+          "step_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "operation_profile_ref": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "circuit_core.operation_profile"
+                  }
+                }
+              }
+            ]
+          },
+          "implementation": {
+            "enum": [
+              "no_model",
+              "model_slot"
+            ]
+          },
+          "depends_on": {
+            "type": "array",
+            "minItems": 0,
+            "maxItems": 256,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            }
+          },
+          "inputs": {
+            "type": "array",
+            "maxItems": 256,
+            "uniqueItems": true,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "input_id",
+                    "sealed_source"
+                  ],
+                  "properties": {
+                    "input_id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    },
+                    "sealed_source": {
+                      "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "input_id",
+                    "from_step_id",
+                    "output_kind"
+                  ],
+                  "properties": {
+                    "input_id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    },
+                    "from_step_id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                    },
+                    "output_kind": {
+                      "type": "string",
+                      "maxLength": 128,
+                      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "resource_limits": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "cpu_cores",
+              "memory_bytes",
+              "disk_bytes",
+              "wall_time_s",
+              "network"
+            ],
+            "properties": {
+              "cpu_cores": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,3}$"
+              },
+              "memory_bytes": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,17}$"
+              },
+              "disk_bytes": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]{0,17}$"
+              },
+              "wall_time_s": {
+                "type": "string",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$",
+                "not": {
+                  "pattern": "^0(\\.0{1,9})?$"
+                }
+              },
+              "network": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "const": "none"
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "mode",
+                      "egress_profile_ref"
+                    ],
+                    "properties": {
+                      "mode": {
+                        "const": "egress_profile"
+                      },
+                      "egress_profile_ref": {
+                        "allOf": [
+                          {
+                            "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+                          },
+                          {
+                            "properties": {
+                              "digest": {
+                                "type": "string"
+                              },
+                              "kind": {
+                                "const": "circuit_core.data_handling_profile"
+                              }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "required_verifier": {
+            "type": "boolean"
+          }
+        },
+        "if": {
+          "properties": {
+            "required_verifier": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "implementation": {
+              "const": "no_model"
+            }
+          }
+        }
+      }
+    },
+    "study": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "study_terms_ref",
+        "arm_role",
+        "sealed_items_ref",
+        "look_id"
+      ],
+      "properties": {
+        "study_terms_ref": {
+          "allOf": [
+            {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "arm_role": {
+          "enum": [
+            "deterministic_reference",
+            "baseline_arm",
+            "candidate_arm"
+          ]
+        },
+        "sealed_items_ref": {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+        },
+        "look_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "reference_kind": {
+          "enum": [
+            "deterministic_tool",
+            "generator_or_hls",
+            "human_recorded"
+          ]
+        },
+        "declared_sessions_ref": {
+          "allOf": [
+            {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "per_item_caps": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "verifier_calls",
+            "wall_time_s"
+          ],
+          "properties": {
+            "verifier_calls": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]{0,8}$"
+            },
+            "wall_time_s": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$",
+              "not": {
+                "pattern": "^0(\\.0{1,9})?$"
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "arm_role": {
+                "const": "deterministic_reference"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reference_kind",
+              "per_item_caps"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "reference_kind"
+                  ]
+                },
+                {
+                  "required": [
+                    "per_item_caps"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "reference_kind"
+            ],
+            "properties": {
+              "reference_kind": {
+                "const": "human_recorded"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "declared_sessions_ref"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "declared_sessions_ref"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "merge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parent_view_ref",
+        "sibling_view_refs",
+        "reverify_step_ids"
+      ],
+      "properties": {
+        "parent_view_ref": {
+          "allOf": [
+            {
+              "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+            },
+            {
+              "properties": {
+                "digest": {
+                  "type": "string"
+                },
+                "kind": {
+                  "const": "circuit_core.design_view"
+                }
+              }
+            }
+          ]
+        },
+        "sibling_view_refs": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 64,
+          "uniqueItems": true,
+          "items": {
+            "allOf": [
+              {
+                "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+              },
+              {
+                "properties": {
+                  "digest": {
+                    "type": "string"
+                  },
+                  "kind": {
+                    "const": "circuit_core.design_view"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "reverify_step_ids": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4096,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          }
+        }
+      }
+    },
+    "hosted_model": {
+      "$ref": "urn:gotm:schema:circuit_core.design_loop_autonomy_envelope.v1#/properties/hosted_models/items"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run_profile": {
+            "const": "no_model"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "properties": {
+                "implementation": {
+                  "const": "no_model"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "steps": {
+            "contains": {
+              "properties": {
+                "implementation": {
+                  "const": "model_slot"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "study"
+        ],
+        "properties": {
+          "study": {
+            "properties": {
+              "arm_role": {
+                "const": "deterministic_reference"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "run_profile": {
+            "const": "no_model"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "study"
+        ],
+        "properties": {
+          "study": {
+            "properties": {
+              "arm_role": {
+                "enum": [
+                  "baseline_arm",
+                  "candidate_arm"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "run_profile": {
+            "const": "model_assisted"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "merge"
+        ]
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "contains": {
+              "properties": {
+                "required_verifier": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run_profile": {
+            "const": "no_model"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "hosted_model"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "envelope": {
+            "properties": {
+              "data_classification": {
+                "properties": {
+                  "compartments": {
+                    "contains": {
+                      "const": "D"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "steps": {
+            "items": {
+              "properties": {
+                "resource_limits": {
+                  "properties": {
+                    "network": {
+                      "properties": {
+                        "mode": {
+                          "const": "none"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -25,7 +25,6 @@
     },
     "planned_owned_schema_ids": {
       "const": [
-        "circuit_flow.run_plan.v1",
         "circuit_flow.run_observation.v1",
         "circuit_flow.design_step_learning_record.v1"
       ]
@@ -34,8 +33,9 @@
       "const": "https://github.com/anulum/circuit-flow"
     },
     "qualified_owned_schema_ids": {
-      "maxItems": 0,
-      "type": "array"
+      "const": [
+        "circuit_flow.run_plan.v1"
+      ]
     },
     "repository_name": {
       "const": "CIRCUIT-FLOW"

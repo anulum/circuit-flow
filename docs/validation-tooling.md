@@ -74,6 +74,38 @@ The dedicated metadata tests exercise a genuinely different Python interpreter a
 
 The local pre-commit configuration runs native Ruff and NumPy docstrings, format checking, strict mypy, the metadata and source-provenance commands, REUSE and strict API documentation. It also runs native Bandit on maintained tooling and Gitleaks on the actual staged source. These checks cover the named current source surfaces; they do not qualify absent project controls, hosted automation or domain results.
 
+## Hosted wire schemas
+
+`tools/flow_schemas.py` holds one table, `SCHEMA_TABLE`, of every schema this repository byte-hosts and every vendor
+copy those schemas may refer to: its path, its SHA-256 and the ids its `$ref` targets may name. Each file is checked
+against its pin before use and must carry `urn:gotm:schema:<id>` as its `$id`; the offline registry holds exactly the
+table's resources under those ids, so no reference is fetched. The vendor copies in `schemas/vendor/` (the common
+envelope, the entity reference and the design-loop autonomy envelope from CIRCUIT-CORE, and the evidence manifest
+schema) are byte-identical to CIRCUIT-CORE at `65b7ecf`. The hosted schema is:
+
+- `circuit_flow.run_plan.v1`, the step graph a flow dispatches: each step's operation profile by digest, its
+  implementation (the no-model one or a model slot), its dependencies and inputs (sealed bytes, or an earlier step's
+  output), its sandbox resource limits and whether it is a required deterministic verifier; the autonomy envelope the
+  plan runs inside and the one hosted model a model-assisted plan uses; a promotion study's arm, with the deterministic
+  reference's kind, caps and declared sessions; and a merge of sibling design views with the verifiers re-run on the
+  merged output. A plan never names its admission: the admission record decides an operation request that names the
+  plan's digest.
+
+Validate one record file against one hosted schema:
+
+    .venv/bin/python tools/flow_schemas.py circuit_flow.run_plan.v1 plan.json
+
+The command prints one canonical JSON object and exits 0 for a valid record, 1 for an invalid one, 2 for a usage
+error (an unknown or vendor schema id included) and 3 when a pinned schema is missing, altered or misnamed. It has no
+help option, and it reads at most one byte beyond the 4 MiB bound. A parse failure or a bound overrun is one issue at
+the root; a schema failure names its keyword and its keyword path through the pinned schemas.
+
+The run plan's golden witnesses are in `tests/fixtures/circuit_flow.run_plan.v1.golden_cases.json`, each case with
+the exact issues it yields: 8 admitted forms and 37 refusals. A valid record is structurally admissible only:
+acyclicity, step references, verifier eligibility and the study's same-items rule are domain checks.
+
+::: flow_schemas
+
 ## Native metadata API
 
 ::: check_repository_metadata
