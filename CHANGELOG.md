@@ -16,6 +16,12 @@ Repository foundation and validation tooling are being prepared. There is no rel
 
 ### Added
 
+- The binding to the evidence-manifest spine, documented in `docs/evidence-manifest-binding.md`: FLOW records carry
+  spine source references through the CORE envelope, a run's manifest is the toolkit's record naming the plan,
+  observations and learning records by digest, and spine schemas are cited only by their prefixed ids. A guard test
+  refuses any spine id without its prefix anywhere under `schemas/` or in the golden fixtures, matching whole
+  identifiers, and
+  requires every spine reference to name a listed id with a vendored, pinned copy. No spine record is qualified here.
 - The design-step learning record wire schema `circuit_flow.design_step_learning_record.v1`: the learning record of one executed run-plan
   step, with its observation, operation and learning role, input and output digests, tools and model, the operator
   agent with its harness and data-classed context bundle, the generating autonomy envelope of a model-produced step,

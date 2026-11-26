@@ -117,6 +117,9 @@ Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.j
 issues it yields: 8 admitted forms and 37 refusals for the run plan, 11 and 33 for the run observation, 16 and 48 for the design-step learning record. A valid record is structurally admissible only:
 acyclicity, step references, verifier eligibility and the study's same-items rule are domain checks.
 
+How these records meet the evidence-manifest spine, and the guard on spine ids, is in
+[the evidence-manifest binding](evidence-manifest-binding.md).
+
 ::: flow_schemas
 
 ## Native metadata API

@@ -14,6 +14,8 @@ This checkout's repository foundation is under qualification. Another repository
 
 **Qualified here:** the run plan schema `circuit_flow.run_plan.v1`, the run observation schema `circuit_flow.run_observation.v1` and the design-step learning record schema `circuit_flow.design_step_learning_record.v1`. A qualified owned schema means its wire bytes are hosted, digest-pinned and pass their golden witnesses; that is structural qualification, not runtime evidence.
 
+The binding to the evidence-manifest spine is documentation and a guard on spine ids; no spine record is qualified here.
+
 **Not qualified here:**
 - DAG dispatch, crash quarantine or merge re-verification;
 - lineage withdrawal or custody integration.

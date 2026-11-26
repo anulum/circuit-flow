@@ -651,3 +651,111 @@ def test_every_hosted_golden_case_yields_exactly_its_expected_issues(
     assert (issues == ()) is (case["expected_schema"] == "accept")
     if case["expected_schema"] == "refuse":
         assert case["rule"]
+
+
+#: The evidence-manifest spine ids, read from EVIDENCE-MANIFEST-TOOLKIT's shipped schemas at main ``079b476``.
+SPINE_SCHEMA_IDS = frozenset(
+    {
+        "evidence_manifest_toolkit.manifest.v1",
+        "evidence_manifest_toolkit.signed_statement.v1",
+        "evidence_manifest_toolkit.registry_snapshot.v1",
+        "evidence_manifest_toolkit.trust_snapshot.v1",
+        "evidence_manifest_toolkit.group_certificate.v1",
+        "evidence_manifest_toolkit.adapter_conformance.v1",
+    }
+)
+_SPINE_PREFIX = "evidence_manifest_toolkit."
+_BARE_SPINE_ID = re.compile(
+    r"(?<![a-z0-9_.])(?:"
+    + "|".join(
+        re.escape(spine_id.removeprefix(_SPINE_PREFIX)) for spine_id in sorted(SPINE_SCHEMA_IDS)
+    )
+    + r")(?![a-z0-9_])"
+)
+
+
+def _strings(value: object) -> list[str]:
+    """Return every string value inside a parsed JSON document.
+
+    Parameters
+    ----------
+    value : object
+        A parsed JSON value.
+
+    Returns
+    -------
+    list[str]
+        The strings, in document order.
+    """
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, dict):
+        return [s for item in value.values() for s in _strings(item)]
+    if isinstance(value, list):
+        return [s for item in value for s in _strings(item)]
+    return []
+
+
+def _bare_spine_ids(document: object) -> list[str]:
+    """Return the string values that name a bare spine id rather than its prefixed form.
+
+    Parameters
+    ----------
+    document : object
+        A parsed JSON schema.
+
+    Returns
+    -------
+    list[str]
+        Each offending string value.
+    """
+    return [s for s in _strings(document) if _BARE_SPINE_ID.search(s)]
+
+
+def test_spine_ids_are_cited_only_in_their_prefixed_form() -> None:
+    """No schema or golden fixture names a bare spine id; every spine reference names a vendored, listed id."""
+    paths = [*(ROOT / "schemas").rglob("*.json"), *(ROOT / "tests" / "fixtures").glob("*.json")]
+    for path in sorted(paths):
+        document = json.loads(path.read_text(encoding="utf-8"))
+        assert _bare_spine_ids(document) == [], path
+        for value in _strings(document):
+            if value.startswith(URI_PREFIX + "evidence_manifest_toolkit."):
+                spine_id = value.removeprefix(URI_PREFIX).split("#", 1)[0]
+                assert spine_id in SPINE_SCHEMA_IDS, (path, spine_id)
+                assert SCHEMA_TABLE[spine_id].vendor, spine_id
+
+
+@pytest.mark.parametrize(
+    ("value", "bare"),
+    [
+        ("urn:gotm:schema:manifest.v1#/properties/source_ref", True),
+        ("urn:gotm:schema:evidence_manifest_toolkit.manifest.v1#/properties/source_ref", False),
+        ("signed_statement.v1", True),
+        ("evidence_manifest_toolkit.signed_statement.v1", False),
+        ("evidence_manifest_toolkit.manifest.v10", False),
+        ("urn:gotm:schema:trust_snapshot.v1", True),
+        ("adapter_conformance.v1", True),
+        ("evidence_manifest_toolkit.group_certificate.v1", False),
+    ],
+    ids=[
+        "bare-urn",
+        "prefixed-urn",
+        "bare-plain",
+        "prefixed-plain",
+        "other-version",
+        "bare-trust-snapshot",
+        "bare-adapter-conformance",
+        "prefixed-group-certificate",
+    ],
+)
+def test_the_bare_spine_id_check_matches_whole_identifiers(value: str, bare: bool) -> None:
+    """A bare spine id is found in a reference or a plain value; a prefixed one is not.
+
+    Parameters
+    ----------
+    value : str
+        A string value a schema might hold.
+    bare : bool
+        Whether it names a bare spine id.
+    """
+    assert (_bare_spine_ids({"$ref": value}) != []) is bare

@@ -80,6 +80,7 @@ REQUIRED_PATHS = frozenset(
         "requirements-dev.in",
         "dependency-provenance.json",
         "dependency-provenance.json.license",
+        "docs/evidence-manifest-binding.md",
         "docs/index.md",
         "docs/validation-tooling.md",
         "tests/test_repository_metadata.py",
