@@ -12,10 +12,10 @@ CIRCUIT-FLOW — repository foundation
 
 This checkout's repository foundation is under qualification. Another repository's tests or coverage do not qualify it.
 
-**Qualified here:** the run plan schema `circuit_flow.run_plan.v1`. A qualified owned schema means its wire bytes are hosted, digest-pinned and pass their golden witnesses; that is structural qualification, not runtime evidence.
+**Qualified here:** the run plan schema `circuit_flow.run_plan.v1` and the run observation schema `circuit_flow.run_observation.v1`. A qualified owned schema means its wire bytes are hosted, digest-pinned and pass their golden witnesses; that is structural qualification, not runtime evidence.
 
 **Not qualified here:**
-- the run-observation or learning-record schema;
+- the learning-record schema;
 - DAG dispatch, crash quarantine or merge re-verification;
 - lineage withdrawal or custody integration.
 

@@ -82,6 +82,12 @@ SCHEMA_TABLE: Final[Mapping[str, PinnedSchema]] = MappingProxyType(
             (ENVELOPE_SCHEMA_ID, ENTITY_REFERENCE_SCHEMA_ID, AUTONOMY_ENVELOPE_SCHEMA_ID),
             vendor=False,
         ),
+        "circuit_flow.run_observation.v1": PinnedSchema(
+            Path("schemas") / "circuit_flow.run_observation.v1.schema.json",
+            "d2b9433308d60e5e655aff6e49a5cc19e4a482608c95921d1b0840024c735d5f",
+            (ENVELOPE_SCHEMA_ID, ENTITY_REFERENCE_SCHEMA_ID),
+            vendor=False,
+        ),
         ENVELOPE_SCHEMA_ID: PinnedSchema(
             Path("schemas") / "vendor" / "circuit_core.envelope.v1.schema.json",
             "c98159bb2f513a0e4fbf7245e4033087671eb7d45e37306bc643c08673b02a5c",

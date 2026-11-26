@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gotm:schema:circuit_flow.run_observation.v1",
+  "title": "circuit_flow.run_observation.v1",
+  "description": "The content-addressed receipt of one executed attempt of one run-plan step: the plan and step, the attempt, the outcome, the idempotency key (the step's inputs by id and digest, the operation digest and the environment digest), the outputs of a completed attempt, the quarantined partial outputs of any other outcome, digest-pinned checkpoints, the attempt it resumes, the verifier's verdict, the failure of an attempt that did not complete, the execution locality with its isolation attestation or cloud-transfer reference, the start and end times, the resource usage with any model inference, and a fall-back to the no-model implementation with its reason. A receipt is never superseded: a resume is a new attempt naming the interrupted one, a later attempt always names it, and resuming a physical step needs a person's reconciliation approval. Compartment-D work runs only in the air-gapped enclave and external cloud compute carries no compartment-C or -D data. The step exists in the plan; quarantined outputs are never consumed downstream; the resumed attempt was crashed, timed out, revoked or cancelled; the key names each plan input once and input and checkpoint ids are unique; equal keys of a deterministic operation give equal outputs; a merged branch is promoted only when every required verifier of the merge plan has a pass observation on the merged output; the end is not before the start; the attestation names the network namespace and the reconciliation approval is a reconciliation retry. These are domain rules the schema does not check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "envelope",
+    "run_plan_ref",
+    "step_id",
+    "attempt",
+    "outcome",
+    "idempotency_key",
+    "outputs",
+    "verifier_verdict",
+    "execution_locality",
+    "started_at",
+    "ended_at",
+    "usage"
+  ],
+  "properties": {
+    "envelope": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1"
+        },
+        {
+          "properties": {
+            "kind": {
+              "properties": {
+                "record_kind": {
+                  "const": "circuit_flow.run_observation"
+                },
+                "lineage": {
+                  "const": "original"
+                }
+              }
+            },
+            "schema_family_and_version": {
+              "properties": {
+                "schema_id": {
+                  "const": "circuit_flow.run_observation.v1"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run_plan_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_flow.run_plan"
+            }
+          }
+        }
+      ]
+    },
+    "step_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+    },
+    "attempt": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,5}$"
+    },
+    "outcome": {
+      "enum": [
+        "completed",
+        "failed",
+        "crashed",
+        "timed_out",
+        "revoked",
+        "cancelled"
+      ]
+    },
+    "idempotency_key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_digests",
+        "operation_digest",
+        "environment_digest"
+      ],
+      "properties": {
+        "input_digests": {
+          "type": "array",
+          "minItems": 0,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "input_id",
+              "digest"
+            ],
+            "properties": {
+              "input_id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              },
+              "digest": {
+                "type": "string",
+                "pattern": "^sha256:[0-9a-f]{64}$"
+              }
+            }
+          }
+        },
+        "operation_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "environment_digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "output_kind",
+          "source"
+        ],
+        "properties": {
+          "output_kind": {
+            "type": "string",
+            "maxLength": 128,
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+          },
+          "source": {
+            "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+          }
+        }
+      }
+    },
+    "quarantined_outputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 256,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+      }
+    },
+    "checkpoints": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4096,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "checkpoint_id",
+          "source"
+        ],
+        "properties": {
+          "checkpoint_id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          },
+          "source": {
+            "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+          }
+        }
+      }
+    },
+    "resumed_from_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_flow.run_observation"
+            }
+          }
+        }
+      ]
+    },
+    "reconciliation_approval_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            },
+            "kind": {
+              "const": "circuit_core.approval_record"
+            }
+          }
+        }
+      ]
+    },
+    "verifier_verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "no_verdict",
+        "not_a_verifier"
+      ]
+    },
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "class"
+      ],
+      "properties": {
+        "class": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+        },
+        "locus_ref": {
+          "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
+        }
+      }
+    },
+    "execution_locality": {
+      "enum": [
+        "local_workstation",
+        "on_prem_server",
+        "air_gapped_nda_enclave",
+        "external_cloud_compute"
+      ]
+    },
+    "isolation_attestation_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "cloud_transfer_ref": {
+      "allOf": [
+        {
+          "$ref": "urn:gotm:schema:circuit_core.entity_reference.v1"
+        },
+        {
+          "properties": {
+            "digest": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    },
+    "started_at": {
+      "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/properties/created_at_with_quality"
+    },
+    "ended_at": {
+      "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/properties/created_at_with_quality"
+    },
+    "usage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_time_s",
+        "cpu_seconds",
+        "peak_memory_bytes"
+      ],
+      "properties": {
+        "wall_time_s": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+        },
+        "cpu_seconds": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+        },
+        "peak_memory_bytes": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,17})$"
+        },
+        "inference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tokens",
+            "rollouts"
+          ],
+          "properties": {
+            "tokens": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,17})$"
+            },
+            "rollouts": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,17})$"
+            }
+          }
+        }
+      }
+    },
+    "no_model_fallback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason"
+      ],
+      "properties": {
+        "reason": {
+          "enum": [
+            "budget_exhausted",
+            "validator_unavailable",
+            "admission_unavailable",
+            "operator_context_unrecordable"
+          ]
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "outcome": {
+            "const": "completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "outputs": {
+            "minItems": 1
+          },
+          "verifier_verdict": {
+            "enum": [
+              "pass",
+              "fail",
+              "not_a_verifier"
+            ]
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "quarantined_outputs"
+              ]
+            },
+            {
+              "required": [
+                "failure"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "failure"
+        ],
+        "properties": {
+          "outputs": {
+            "maxItems": 0
+          },
+          "verifier_verdict": {
+            "enum": [
+              "no_verdict",
+              "not_a_verifier"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "attempt": {
+            "const": "1"
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "resumed_from_ref"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "resumed_from_ref"
+        ],
+        "properties": {
+          "envelope": {
+            "properties": {
+              "simulation_or_physical_discriminator": {
+                "const": "physical"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reconciliation_approval_ref"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "reconciliation_approval_ref"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_locality": {
+            "const": "air_gapped_nda_enclave"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "isolation_attestation_ref"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "isolation_attestation_ref"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "execution_locality": {
+            "const": "external_cloud_compute"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "cloud_transfer_ref"
+        ],
+        "not": {
+          "anyOf": [
+            {
+              "properties": {
+                "envelope": {
+                  "properties": {
+                    "data_classification": {
+                      "properties": {
+                        "compartments": {
+                          "contains": {
+                            "const": "C"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            {
+              "properties": {
+                "envelope": {
+                  "properties": {
+                    "data_classification": {
+                      "properties": {
+                        "compartments": {
+                          "contains": {
+                            "const": "D"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "required": [
+            "cloud_transfer_ref"
+          ]
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "envelope": {
+            "properties": {
+              "data_classification": {
+                "properties": {
+                  "compartments": {
+                    "contains": {
+                      "const": "D"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "execution_locality": {
+            "const": "air_gapped_nda_enclave"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "no_model_fallback"
+        ]
+      },
+      "then": {
+        "properties": {
+          "usage": {
+            "not": {
+              "required": [
+                "inference"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

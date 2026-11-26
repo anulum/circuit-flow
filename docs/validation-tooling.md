@@ -81,7 +81,7 @@ copy those schemas may refer to: its path, its SHA-256 and the ids its `$ref` ta
 against its pin before use and must carry `urn:gotm:schema:<id>` as its `$id`; the offline registry holds exactly the
 table's resources under those ids, so no reference is fetched. The vendor copies in `schemas/vendor/` (the common
 envelope, the entity reference and the design-loop autonomy envelope from CIRCUIT-CORE, and the evidence manifest
-schema) are byte-identical to CIRCUIT-CORE at `65b7ecf`. The hosted schema is:
+schema) are byte-identical to CIRCUIT-CORE at `65b7ecf`. The hosted schemas are:
 
 - `circuit_flow.run_plan.v1`, the step graph a flow dispatches: each step's operation profile by digest, its
   implementation (the no-model one or a model slot), its dependencies and inputs (sealed bytes, or an earlier step's
@@ -90,6 +90,11 @@ schema) are byte-identical to CIRCUIT-CORE at `65b7ecf`. The hosted schema is:
   reference's kind, caps and declared sessions; and a merge of sibling design views with the verifiers re-run on the
   merged output. A plan never names its admission: the admission record decides an operation request that names the
   plan's digest.
+- `circuit_flow.run_observation.v1`, the content-addressed receipt of one attempt of one plan step: its outcome, idempotency key,
+  outputs or quarantined partial outputs, checkpoints, the attempt it resumes, the verifier's verdict, the failure, the
+  execution locality with its attestation or cloud transfer, times, usage and any fall-back to the no-model
+  implementation. A later attempt always names the attempt it resumes, resuming a physical step needs a person's
+  reconciliation approval, compartment-D work runs only in the enclave and cloud compute carries no C or D data.
 
 Validate one record file against one hosted schema:
 
@@ -100,8 +105,8 @@ error (an unknown or vendor schema id included) and 3 when a pinned schema is mi
 help option, and it reads at most one byte beyond the 4 MiB bound. A parse failure or a bound overrun is one issue at
 the root; a schema failure names its keyword and its keyword path through the pinned schemas.
 
-The run plan's golden witnesses are in `tests/fixtures/circuit_flow.run_plan.v1.golden_cases.json`, each case with
-the exact issues it yields: 8 admitted forms and 37 refusals. A valid record is structurally admissible only:
+Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact
+issues it yields: 8 admitted forms and 37 refusals for the run plan, 11 and 33 for the run observation. A valid record is structurally admissible only:
 acyclicity, step references, verifier eligibility and the study's same-items rule are domain checks.
 
 ::: flow_schemas

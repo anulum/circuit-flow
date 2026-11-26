@@ -135,8 +135,6 @@ def test_schema_generation_is_valid_and_has_no_persistent_mutable_selection() ->
         ("domain_runtime_dependencies", ["sc-neurocore"]),
         ("planned_owned_schema_ids", [*PLANNED_OWNED_SCHEMA_IDS, "circuit_flow.unplanned.v1"]),
         ("planned_owned_schema_ids", [*PLANNED_OWNED_SCHEMA_IDS, QUALIFIED_OWNED_SCHEMA_IDS[0]]),
-        ("planned_owned_schema_ids", list(PLANNED_OWNED_SCHEMA_IDS[1:])),
-        ("planned_owned_schema_ids", list(reversed(PLANNED_OWNED_SCHEMA_IDS))),
         ("validation_profile.id", "another-profile"),
         ("validation_profile.revision", "older"),
         ("validation_profile.profile_sha256", "0" * 64),

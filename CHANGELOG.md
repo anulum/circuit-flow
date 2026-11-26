@@ -16,6 +16,15 @@ Repository foundation and validation tooling are being prepared. There is no rel
 
 ### Added
 
+- The run observation wire schema `circuit_flow.run_observation.v1`: the content-addressed receipt of one attempt of one run-plan
+  step, with its outcome, its idempotency key (inputs by id and digest, operation digest, environment digest), the
+  outputs of a completed attempt or the quarantined partial outputs of any other, checkpoints, the attempt it
+  resumes, the verifier's verdict, the failure, the execution locality with its isolation attestation or cloud
+  transfer, times, resource usage with any inference, and any fall-back to the no-model implementation. Nothing
+  resumes silently: a later attempt names the attempt it resumes, and resuming a physical step needs a person's
+  reconciliation approval. Compartment-D work runs only in the air-gapped enclave, and external cloud compute carries
+  no compartment-C or -D data. Forty-four golden cases witness it, and it moves from the planned to the qualified
+  owned schemas.
 - The run plan wire schema `circuit_flow.run_plan.v1` and its offline validator `tools/flow_schemas.py`, on the
   CIRCUIT-CORE template with byte-identical vendor copies of the CORE envelope, entity reference and design-loop
   autonomy envelope schemas and of the evidence manifest schema. A plan binds each step's operation profile by
