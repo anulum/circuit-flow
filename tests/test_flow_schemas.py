@@ -86,8 +86,8 @@ def _case(case_id: str) -> bytes:
 def test_every_pinned_file_is_its_pinned_bytes() -> None:
     """Each table entry's file hashes to its pin, names itself, and the vendor copies are the expected set.
 
-    The digests are computed from the files here; the vendor copies are byte-identical to CIRCUIT-CORE
-    at ``65b7ecf``, whose own table pins the same digests.
+    The digests are computed from the files here; the CIRCUIT-CORE vendor copies are byte-identical to
+    CIRCUIT-CORE tree ``094982f4499c``, whose own table pins the same digests.
     """
     for schema_id, entry in SCHEMA_TABLE.items():
         data = (ROOT / entry.relative).read_bytes()
@@ -759,3 +759,212 @@ def test_the_bare_spine_id_check_matches_whole_identifiers(value: str, bare: boo
         Whether it names a bare spine id.
     """
     assert (_bare_spine_ids({"$ref": value}) != []) is bare
+
+
+def _bare_dollar_positions(pattern: str) -> tuple[int, ...]:
+    """Return indices of unescaped ``$`` anchors outside ``[...]`` character classes.
+
+    Parameters
+    ----------
+    pattern : str
+        A regular expression string from a JSON Schema ``pattern`` or ``patternProperties`` key.
+
+    Returns
+    -------
+    tuple[int, ...]
+        Zero-based character offsets of every bare ``$`` anchor.
+    """
+    positions: list[int] = []
+    in_class = False
+    class_start = -1
+    index = 0
+    length = len(pattern)
+    while index < length:
+        character = pattern[index]
+        if character == "\\" and index + 1 < length:
+            index += 2
+            continue
+        if in_class:
+            if character == "]" and not (
+                index == class_start + 1
+                or (index == class_start + 2 and pattern[class_start + 1] == "^")
+            ):
+                in_class = False
+            index += 1
+            continue
+        if character == "[":
+            in_class = True
+            class_start = index
+            index += 1
+            continue
+        if character == "$":
+            positions.append(index)
+        index += 1
+    return tuple(positions)
+
+
+def _schema_patterns(node: object, pointer: str = "") -> list[tuple[str, str]]:
+    """Collect every ``pattern`` value and ``patternProperties`` key from a parsed schema AST.
+
+    Parameters
+    ----------
+    node : object
+        The current JSON value in the schema tree.
+    pointer : str
+        The RFC 6901 pointer leading to ``node``.
+
+    Returns
+    -------
+    list[tuple[str, str]]
+        Pairs of ``(schema_pointer, regex_pattern)`` in traversal order.
+    """
+    found: list[tuple[str, str]] = []
+    if isinstance(node, dict):
+        for key, value in node.items():
+            escaped = key.replace("~", "~0").replace("/", "~1")
+            child_pointer = f"{pointer}/{escaped}"
+            if key == "pattern" and isinstance(value, str):
+                found.append((child_pointer, value))
+            elif key == "patternProperties" and isinstance(value, dict):
+                for prop_pattern, prop_schema in value.items():
+                    prop_escaped = prop_pattern.replace("~", "~0").replace("/", "~1")
+                    prop_pointer = f"{child_pointer}/{prop_escaped}"
+                    found.append((prop_pointer, prop_pattern))
+                    found.extend(_schema_patterns(prop_schema, prop_pointer))
+            else:
+                found.extend(_schema_patterns(value, child_pointer))
+    elif isinstance(node, list):
+        for idx, item in enumerate(node):
+            found.extend(_schema_patterns(item, f"{pointer}/{idx}"))
+    return found
+
+
+def _bare_dollar_offenders(schema_id: str, schema: object) -> list[tuple[str, str, str]]:
+    """Return every pattern in ``schema`` that carries a bare ``$`` anchor.
+
+    Parameters
+    ----------
+    schema_id : str
+        Identifier of the schema under inspection.
+    schema : object
+        Parsed JSON schema AST.
+
+    Returns
+    -------
+    list[tuple[str, str, str]]
+        Triples ``(schema_id, schema_pointer, pattern)`` for every offending pattern.
+    """
+    return [
+        (schema_id, schema_pointer, pattern)
+        for schema_pointer, pattern in _schema_patterns(schema)
+        if _bare_dollar_positions(pattern)
+    ]
+
+
+def test_bare_dollar_scanner_distinguishes_anchors_from_literals() -> None:
+    """The schema pattern lint catches bare ``$`` anchors while allowing literals and lookaheads."""
+    assert _bare_dollar_positions(r"^[a-z]+$") == (7,)
+    assert _bare_dollar_positions(r"(a|$)") == (3,)
+    assert _bare_dollar_positions(r"^[a-z]+(?![\s\S])") == ()
+    assert _bare_dollar_positions(r"^[A-Za-z0-9_$.-]+(?![\s\S])") == ()
+    assert _bare_dollar_positions(r"^[]$]+(?![\s\S])") == ()
+    assert _bare_dollar_positions(r"^[^]$]+(?![\s\S])") == ()
+    assert _bare_dollar_positions(r"^price\$[0-9]+(?![\s\S])") == ()
+    synthetic = {
+        "patternProperties": {
+            r"^bad$": {"pattern": r"^ok(?![\s\S])"},
+        },
+        "properties": {"name": {"pattern": r"^also_bad$"}},
+    }
+    assert _bare_dollar_offenders("synthetic.v1", synthetic) == [
+        ("synthetic.v1", "/patternProperties/^bad$", r"^bad$"),
+        ("synthetic.v1", "/properties/name/pattern", r"^also_bad$"),
+    ]
+
+
+def test_hosted_and_vendored_circuit_schemas_contain_no_bare_dollar_anchors() -> None:
+    """Hosted CIRCUIT-FLOW schemas and vendored CIRCUIT-CORE copies contain zero bare ``$`` anchors."""
+    offenders: list[tuple[str, str, str]] = []
+    checked = 0
+    for schema_id, entry in SCHEMA_TABLE.items():
+        if schema_id == EMT_SCHEMA_ID:
+            continue
+        schema = json.loads((ROOT / entry.relative).read_bytes())
+        patterns = _schema_patterns(schema)
+        checked += len(patterns)
+        offenders.extend(_bare_dollar_offenders(schema_id, schema))
+    assert checked > 0
+    assert offenders == []
+
+
+def _accept_case(schema_id: str, case_id: str) -> dict[str, object]:
+    """Return a deep copy of one accepted golden case for a hosted schema.
+
+    Parameters
+    ----------
+    schema_id : str
+        The hosted schema identifier.
+    case_id : str
+        The accepted golden case identifier.
+
+    Returns
+    -------
+    dict[str, object]
+        A fresh JSON object matching the schema before mutation.
+    """
+    golden = Path(__file__).parent / "fixtures" / f"{schema_id}.golden_cases.json"
+    cases = json.loads(golden.read_text(encoding="utf-8"))["cases"]
+    case = next(c for c in cases if c["case_id"] == case_id)
+    assert case["expected_schema"] == "accept"
+    return cast(dict[str, object], json.loads(json.dumps(case["input"])))
+
+
+@pytest.mark.parametrize("ending", ["\n", "\r", "\r\n"], ids=["lf", "cr", "crlf"])
+def test_hosted_and_vendored_patterns_refuse_trailing_line_endings(ending: str) -> None:
+    """Trailing LF, CR and CRLF are refused on hosted CIRCUIT-FLOW and vendored CIRCUIT-CORE fields.
+
+    Parameters
+    ----------
+    ending : str
+        The trailing line terminator appended to a valid field value.
+    """
+    plan_doc = _accept_case("circuit_flow.run_plan.v1", "no-model-plan")
+    steps = cast(list[dict[str, object]], plan_doc["steps"])
+    steps[0]["step_id"] = str(steps[0]["step_id"]) + ending
+    plan_issues = validate("circuit_flow.run_plan.v1", json.dumps(plan_doc).encode())
+    assert any(i.pointer == "/steps/0/step_id" and i.keyword == "pattern" for i in plan_issues)
+
+    vendored_ref_doc = _accept_case("circuit_flow.run_plan.v1", "no-model-plan")
+    ref = cast(dict[str, object], vendored_ref_doc["autonomy_envelope_ref"])
+    ref["entity_id"] = str(ref["entity_id"]) + ending
+    ref_issues = validate("circuit_flow.run_plan.v1", json.dumps(vendored_ref_doc).encode())
+    assert any(
+        i.pointer == "/autonomy_envelope_ref/entity_id" and i.keyword == "pattern"
+        for i in ref_issues
+    )
+
+    obs_doc = _accept_case("circuit_flow.run_observation.v1", "completed-step")
+    ended = cast(dict[str, object], obs_doc["ended_at"])
+    ended["utc"] = str(ended["utc"]) + ending
+    obs_issues = validate("circuit_flow.run_observation.v1", json.dumps(obs_doc).encode())
+    assert any(i.pointer == "/ended_at/utc" and i.keyword == "pattern" for i in obs_issues)
+
+    vendored_env_doc = _accept_case("circuit_flow.run_observation.v1", "completed-step")
+    env = cast(dict[str, object], vendored_env_doc["envelope"])
+    created = cast(dict[str, object], env["created_at_with_quality"])
+    created["utc"] = str(created["utc"]) + ending
+    env_issues = validate("circuit_flow.run_observation.v1", json.dumps(vendored_env_doc).encode())
+    assert any(
+        i.pointer == "/envelope/created_at_with_quality/utc" and i.keyword == "pattern"
+        for i in env_issues
+    )
+
+    learn_doc = _accept_case(
+        "circuit_flow.design_step_learning_record.v1", "deterministic-own-step"
+    )
+    custody = cast(dict[str, object], learn_doc["custody"])
+    custody["content_digest"] = str(custody["content_digest"]) + ending
+    learn_issues = validate(
+        "circuit_flow.design_step_learning_record.v1", json.dumps(learn_doc).encode()
+    )
+    assert learn_issues != ()

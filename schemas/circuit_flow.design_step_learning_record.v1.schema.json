@@ -105,11 +105,11 @@
         "properties": {
           "input_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "digest": {
             "type": "string",
-            "pattern": "^sha256:[0-9a-f]{64}$"
+            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
           }
         }
       }
@@ -130,11 +130,11 @@
           "output_kind": {
             "type": "string",
             "maxLength": 128,
-            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*(?![\\s\\S])"
           },
           "digest": {
             "type": "string",
-            "pattern": "^sha256:[0-9a-f]{64}$"
+            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
           }
         }
       }
@@ -168,7 +168,7 @@
           },
           "version": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+            "pattern": "^[A-Za-z0-9._~:+-]{1,128}(?![\\s\\S])"
           }
         }
       }
@@ -245,19 +245,19 @@
       "properties": {
         "role": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "model_identity": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+          "pattern": "^[A-Za-z0-9._~:+-]{1,128}(?![\\s\\S])"
         },
         "version": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+          "pattern": "^[A-Za-z0-9._~:+-]{1,128}(?![\\s\\S])"
         },
         "harness_digest": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
         }
       }
     },
@@ -271,7 +271,7 @@
       "properties": {
         "digest": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
         },
         "data_class": {
           "enum": [
@@ -309,7 +309,7 @@
       "properties": {
         "payload_digest": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
         },
         "payload_data_class": {
           "enum": [
@@ -399,7 +399,7 @@
         },
         "weight_and_output_terms_digest": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
         },
         "tdm_opted_out": {
           "type": "boolean"
@@ -431,7 +431,7 @@
         },
         "compartment_id": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
         }
       },
       "allOf": [
@@ -535,7 +535,7 @@
           "properties": {
             "content_digest": {
               "type": "string",
-              "pattern": "^sha256:[0-9a-f]{64}$"
+              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
             },
             "kind": {
               "enum": [
@@ -585,7 +585,7 @@
           "properties": {
             "design_family_id": {
               "type": "string",
-              "pattern": "^sha256:[0-9a-f]{64}$"
+              "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
             },
             "canonical": {
               "type": "object",
@@ -603,7 +603,7 @@
                 },
                 "digest": {
                   "type": "string",
-                  "pattern": "^sha256:[0-9a-f]{64}$"
+                  "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
                 }
               }
             }
@@ -618,7 +618,7 @@
           "properties": {
             "wafer_lot_or_device_id": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
             }
           }
         }
@@ -640,15 +640,15 @@
         "properties": {
           "set_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "version": {
             "type": "string",
-            "pattern": "^[A-Za-z0-9._~:+-]{1,128}$"
+            "pattern": "^[A-Za-z0-9._~:+-]{1,128}(?![\\s\\S])"
           },
           "content_digest": {
             "type": "string",
-            "pattern": "^sha256:[0-9a-f]{64}$"
+            "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
           }
         }
       }
@@ -669,7 +669,7 @@
       "properties": {
         "source_class": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "poisoning_screen_required": {
           "const": true
@@ -714,7 +714,7 @@
         },
         "custody_ingest_seq": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,17})$"
+          "pattern": "^(0|[1-9][0-9]{0,17})(?![\\s\\S])"
         }
       }
     }

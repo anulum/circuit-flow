@@ -79,10 +79,10 @@ The local pre-commit configuration runs native Ruff and NumPy docstrings, format
 `tools/flow_schemas.py` holds one table, `SCHEMA_TABLE`, of every schema this repository byte-hosts and every vendor
 copy those schemas may refer to: its path, its SHA-256 and the ids its `$ref` targets may name. Each file is checked
 against its pin before use and must carry `urn:gotm:schema:<id>` as its `$id`; the offline registry holds exactly the
-table's resources under those ids, so no reference is fetched. The vendor copies in `schemas/vendor/` (the common
-envelope, the entity reference, the operation profile and the design-loop autonomy envelope from CIRCUIT-CORE, and
-the evidence manifest
-schema) are byte-identical to CIRCUIT-CORE at `65b7ecf`. The hosted schemas are:
+table's resources under those ids, so no reference is fetched. The vendor copies in `schemas/vendor/` of the common
+envelope, the entity reference, the operation profile and the design-loop autonomy envelope are byte-identical to
+CIRCUIT-CORE tree `094982f4499c`, and the vendor copy of the evidence manifest schema is taken from the toolkit's main
+`079b476`. The hosted schemas are:
 
 - `circuit_flow.run_plan.v1`, the step graph a flow dispatches: each step's operation profile by digest, its
   implementation (the no-model one or a model slot), its dependencies and inputs (sealed bytes, or an earlier step's

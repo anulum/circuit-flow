@@ -90,7 +90,7 @@
         "properties": {
           "step_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "operation_profile_ref": {
             "allOf": [
@@ -122,7 +122,7 @@
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+              "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
             }
           },
           "inputs": {
@@ -141,7 +141,7 @@
                   "properties": {
                     "input_id": {
                       "type": "string",
-                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                     },
                     "sealed_source": {
                       "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
@@ -159,16 +159,16 @@
                   "properties": {
                     "input_id": {
                       "type": "string",
-                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                     },
                     "from_step_id": {
                       "type": "string",
-                      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
                     },
                     "output_kind": {
                       "type": "string",
                       "maxLength": 128,
-                      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+                      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*(?![\\s\\S])"
                     }
                   }
                 }
@@ -188,21 +188,21 @@
             "properties": {
               "cpu_cores": {
                 "type": "string",
-                "pattern": "^[1-9][0-9]{0,3}$"
+                "pattern": "^[1-9][0-9]{0,3}(?![\\s\\S])"
               },
               "memory_bytes": {
                 "type": "string",
-                "pattern": "^[1-9][0-9]{0,17}$"
+                "pattern": "^[1-9][0-9]{0,17}(?![\\s\\S])"
               },
               "disk_bytes": {
                 "type": "string",
-                "pattern": "^[1-9][0-9]{0,17}$"
+                "pattern": "^[1-9][0-9]{0,17}(?![\\s\\S])"
               },
               "wall_time_s": {
                 "type": "string",
-                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$",
+                "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])",
                 "not": {
-                  "pattern": "^0(\\.0{1,9})?$"
+                  "pattern": "^0(\\.0{1,9})?(?![\\s\\S])"
                 }
               },
               "network": {
@@ -309,7 +309,7 @@
         },
         "look_id": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "reference_kind": {
           "enum": [
@@ -342,13 +342,13 @@
           "properties": {
             "verifier_calls": {
               "type": "string",
-              "pattern": "^[1-9][0-9]{0,8}$"
+              "pattern": "^[1-9][0-9]{0,8}(?![\\s\\S])"
             },
             "wall_time_s": {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$",
+              "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])",
               "not": {
-                "pattern": "^0(\\.0{1,9})?$"
+                "pattern": "^0(\\.0{1,9})?(?![\\s\\S])"
               }
             }
           }
@@ -468,7 +468,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           }
         }
       }

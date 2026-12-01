@@ -67,11 +67,11 @@
     },
     "step_id": {
       "type": "string",
-      "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+      "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
     },
     "attempt": {
       "type": "string",
-      "pattern": "^[1-9][0-9]{0,5}$"
+      "pattern": "^[1-9][0-9]{0,5}(?![\\s\\S])"
     },
     "outcome": {
       "enum": [
@@ -107,22 +107,22 @@
             "properties": {
               "input_id": {
                 "type": "string",
-                "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+                "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
               },
               "digest": {
                 "type": "string",
-                "pattern": "^sha256:[0-9a-f]{64}$"
+                "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
               }
             }
           }
         },
         "operation_digest": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
         },
         "environment_digest": {
           "type": "string",
-          "pattern": "^sha256:[0-9a-f]{64}$"
+          "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])"
         }
       }
     },
@@ -142,7 +142,7 @@
           "output_kind": {
             "type": "string",
             "maxLength": 128,
-            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$"
+            "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*(?![\\s\\S])"
           },
           "source": {
             "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
@@ -174,7 +174,7 @@
         "properties": {
           "checkpoint_id": {
             "type": "string",
-            "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+            "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
           },
           "source": {
             "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
@@ -233,7 +233,7 @@
       "properties": {
         "class": {
           "type": "string",
-          "pattern": "^[a-z][a-z0-9_-]{0,63}$"
+          "pattern": "^[a-z][a-z0-9_-]{0,63}(?![\\s\\S])"
         },
         "locus_ref": {
           "$ref": "urn:gotm:schema:circuit_core.envelope.v1#/$defs/source_entry"
@@ -293,15 +293,15 @@
       "properties": {
         "wall_time_s": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
         },
         "cpu_seconds": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?$"
+          "pattern": "^(0|[1-9][0-9]{0,11})(\\.[0-9]{1,9})?(?![\\s\\S])"
         },
         "peak_memory_bytes": {
           "type": "string",
-          "pattern": "^(0|[1-9][0-9]{0,17})$"
+          "pattern": "^(0|[1-9][0-9]{0,17})(?![\\s\\S])"
         },
         "inference": {
           "type": "object",
@@ -313,11 +313,11 @@
           "properties": {
             "tokens": {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]{0,17})$"
+              "pattern": "^(0|[1-9][0-9]{0,17})(?![\\s\\S])"
             },
             "rollouts": {
               "type": "string",
-              "pattern": "^(0|[1-9][0-9]{0,17})$"
+              "pattern": "^(0|[1-9][0-9]{0,17})(?![\\s\\S])"
             }
           }
         }

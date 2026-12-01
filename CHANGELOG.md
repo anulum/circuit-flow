@@ -64,3 +64,7 @@ Repository foundation and validation tooling are being prepared. There is no rel
 ### Changed
 
 - The open Dependabot updates are adopted: the development lock moves mkdocs-material to 9.8.1, mypy to 2.4.1, pre-commit to 4.7.0, uv to 0.13.10 and zizmor to 1.32.0 and adds ast-serialize 0.13.1; the workflows pin astral-sh/setup-uv at v10.4.0 and github/codeql-action at v4.39.5; CI installs uv 0.13.10, the locked version. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
+
+### Fixed
+
+- Tightened all 52 end-of-input anchors across the three hosted `circuit_flow.*.v1` wire schemas from `$` to `(?![\s\S])` and refreshed all four vendored `circuit_core.*.v1` copies (`envelope.v1`, `entity_reference.v1`, `operation_profile.v1`, `design_loop_autonomy_envelope.v1`) byte-identically from CIRCUIT-CORE tree `094982f4499c`, preventing Python regular-expression validators from admitting strings with a trailing line feed while preserving the ECMA-262 v1 contract. Re-pinned all seven changed SHA-256 digests in `tools/flow_schemas.py`, updated the vendored source notes in `docs/validation-tooling.md` and `schemas/vendor/*.license`, and added runtime trailing LF/CR/CRLF refusal tests and a schema-AST bare-`$` anchor lint test in `tests/test_flow_schemas.py`. The vendored EVIDENCE-MANIFEST-TOOLKIT manifest schema is unchanged.
