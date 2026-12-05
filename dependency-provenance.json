@@ -275,7 +275,7 @@
         {
           "requirement": "filelock>=3.8.0 ; extra == 'filecache'",
           "selected_name": "filelock",
-          "selected_version": "4.2.1"
+          "selected_version": "4.3.0"
         }
       ],
       "active_extras": [
@@ -701,11 +701,9 @@
     {
       "active_dependencies": [],
       "active_extras": [],
-      "installed_metadata_path": "filelock-4.2.1.dist-info/METADATA",
-      "installed_metadata_sha256": "bfaf7126025d4e55327f6d9497b754e469b5ce54224d46e6118150dd13598037",
-      "licence_classifiers": [
-        "License :: OSI Approved :: MIT License"
-      ],
+      "installed_metadata_path": "filelock-4.3.0.dist-info/METADATA",
+      "installed_metadata_sha256": "2c065c60af9331d77ce8ba03ec443eea00a2b6d93cf69fc92f17fbf587cdbf9f",
+      "licence_classifiers": [],
       "licence_expression": "MIT",
       "licence_label": null,
       "name": "filelock",
@@ -714,14 +712,14 @@
       "requires_python": ">=3.11",
       "role": "transitive",
       "source_artifact": {
-        "bytes": 162455,
-        "filename": "filelock-4.2.1-py3-none-any.whl",
+        "bytes": 244553,
+        "filename": "filelock-4.3.0-py3-none-any.whl",
         "kind": "bdist_wheel",
-        "sha256": "7be2662e9e826b9bba28afc0f843a123280d799a2ea44bb5d35ccec67905ae44",
-        "url": "https://files.pythonhosted.org/packages/28/00/db89d339bc4ecdc8087fa7b8607ba22ffc27bf96286f340c9620bea428b3/filelock-4.2.1-py3-none-any.whl"
+        "sha256": "f933f39f7e01249a4a49b9abab30edc6d4b874624c3de5dd0b0d137aa8adb979",
+        "url": "https://files.pythonhosted.org/packages/68/66/870b527908a06c7ec0e91239bd2c4d0bb22921efd4f915428b4e47d461a6/filelock-4.3.0-py3-none-any.whl"
       },
-      "source_metadata_observation_sha256": "35f3d4d479b6474707865374ac05f198ed4cd1befe968703262e4729a28bce85",
-      "version": "4.2.1"
+      "source_metadata_observation_sha256": "2572c0ee303ce6993c9a67c6172192c8ad53a18322d2d2870edbcc42fa4d2964",
+      "version": "4.3.0"
     },
     {
       "active_dependencies": [],
@@ -2777,7 +2775,7 @@
         {
           "requirement": "filelock>=3.15.4",
           "selected_name": "filelock",
-          "selected_version": "4.2.1"
+          "selected_version": "4.3.0"
         }
       ],
       "active_extras": [],
@@ -3609,7 +3607,7 @@
         {
           "requirement": "filelock<5,>=3.24.2; python_version >= '3.10'",
           "selected_name": "filelock",
-          "selected_version": "4.2.1"
+          "selected_version": "4.3.0"
         },
         {
           "requirement": "packaging>=26.3",
@@ -3773,7 +3771,7 @@
       "native-tool-provenance.json": "c15df52d23ca53c9f71773c43c10b529bc995880fe0dda3e1aa858fb0edbb502",
       "pyproject.toml": "a11f06952324068406353eeb251f9ba4f46ad1c4886acb925547daa7ad8e2856",
       "requirements-dev.in": "eceaa15560858a3079f434f12c759ee11461340f68f35a8f612c27ddad05960d",
-      "requirements-dev.txt": "d861863e5b59424a102e4999573f7d856571b32f9eb4e2a83b40afd2cf4fb5c7",
+      "requirements-dev.txt": "519cff71c01f8cae63d35790d359f57d1bb45564f1b8f1672a17cc7c3a411d78",
       "requirements-rejection.in": "441384e754676160a164dcf2be2f2b17b6649323ecec81fce51c8e9772e77f23",
       "requirements-rejection.txt": "c4dcd3060cbd8badb087d06564e396aaea979215a22a63f5c21ef8d226e90372",
       "workflow-provenance.json": "7c2979e328c70d0d15465e383b2f9792ba88298ecfff03d0b1083bfc9cdc39f6"
@@ -3826,7 +3824,7 @@
       "python_dateutil-2.9.0.post0.dist-info/METADATA": "a9d436da322be808332f98d88325998e87cb693a678a9969feb4cfad729a6e93",
       "python_debian-1.1.1.dist-info/METADATA": "8a3a10b888a7b64b0afe3997d56ac9d018d1c210e938d973db4152700ed32fab",
       "rpds_py-2026.6.3.dist-info/METADATA": "f8be7b17da3980b2c48596941411a43c70ac41b1e2d530aa531f2c15eab2eb1c",
-      "filelock-4.2.1.dist-info/METADATA": "bfaf7126025d4e55327f6d9497b754e469b5ce54224d46e6118150dd13598037",
+      "filelock-4.3.0.dist-info/METADATA": "2c065c60af9331d77ce8ba03ec443eea00a2b6d93cf69fc92f17fbf587cdbf9f",
       "mdurl-0.1.2.dist-info/METADATA": "b53b29d48f499367053fda3c81e7ce27d2558380ebbf83e66023b02eb7ddd25d",
       "tomli-2.4.1.dist-info/METADATA": "1428a97e0c90b9ed2958e9e487db976c4c450932f7334630aebb5bc04e01aa59",
       "mkdocs_material-9.8.2.dist-info/METADATA": "e8bc216ecf1a95800cc31d876cf15b956fdb2e21d95a52bf833e178b6b14e99f",
