@@ -64,6 +64,7 @@ Repository foundation and validation tooling are being prepared. There is no rel
 ### Changed
 
 - The open Dependabot updates are adopted: the development lock moves mkdocs-material to 9.8.1, mypy to 2.4.1, pre-commit to 4.7.0, uv to 0.13.10 and zizmor to 1.32.0 and adds ast-serialize 0.13.1; the workflows pin astral-sh/setup-uv at v10.4.0 and github/codeql-action at v4.39.5; CI installs uv 0.13.10, the locked version. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
+- The open Dependabot updates are adopted: the development lock moves mkdocs-material to 9.8.2 and zizmor to 1.33.1. The dependency and workflow receipts record what moved, and every pinned digest follows the changed files.
 
 ### Fixed
 
