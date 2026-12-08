@@ -8,11 +8,26 @@ Contact: www.anulum.li | protoscience@anulum.li
 CIRCUIT-FLOW — repository foundation
 -->
 
+<p align="center">
+  <img src="docs/assets/circuit-flow_header.png" width="1280" alt="Circuit Flow: Reproducible circuit workflows, admitted tool dispatch, artefact propagation and recovery">
+</p>
+
 # Circuit Flow
+
+[![Repository correctness](https://github.com/anulum/circuit-flow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/anulum/circuit-flow/actions/workflows/ci.yml)
+[![Sponsor](https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/anulum)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-anulum-ffdd00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/anulum)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![REUSE status](https://api.reuse.software/badge/github.com/anulum/circuit-flow)](https://api.reuse.software/info/github.com/anulum/circuit-flow)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17583/badge)](https://www.bestpractices.dev/projects/17583)
 
 Circuit Flow is being built as the single directed-acyclic-graph dispatcher of the circuit platform. It plans and observes multi-step runs, executes deterministic no-model reference paths, quarantines crashes, re-verifies merged design branches and emits provenance-complete learning records without knowing any board, process design kit or domain solver physics. This checkout contains repository validation tooling and documentation only. Full foundation qualification is in progress. There is no installed flow dispatcher, run-observation recorder, crash-quarantine runner or qualified record schema.
 
-Circuit Flow is part of the **SC Neuromorphic Computing Systems** group (SC-NEUROMORPHIC-COMPUTING-SYSTEMS). The [group and project map](https://github.com/anulum/sc-neurocore/blob/main/docs/ecosystem.md) shows the whole programme and where this repository sits in it.
+Circuit Flow is part of the **SC Neuromorphic Computing Systems** group (SC-NEUROMORPHIC-COMPUTING-SYSTEMS). The [group and project map](docs/ecosystem.md), shared by every repository of the group, shows the whole programme and where this repository sits in it.
+
+<p align="center">
+  <a href="docs/ecosystem.md"><img src="docs/assets/sc_neurocore_group_map.svg" width="960" alt="Group map of the SC Neuromorphic Computing Systems programme: every repository and where it sits"></a>
+</p>
 
 **What does not exist yet:**
 - a graph scheduler, branch-merge runner or crash-quarantine engine;
@@ -73,16 +88,36 @@ Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting
 
 **Not claimed:**
 - a hosted service, released package or DOI;
-- a public CI status;
 - a performed simulation, hardware measurement or sign-off verdict.
 
 ## Licence
 
 Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is available through the contact in [NOTICE](NOTICE.md).
 
-![ANULUM](docs/assets/anulum_logo_company.jpg)
+<!-- standards:start -->
+<!-- tier0v2:hand-written pending-regeneration -->
+## Standards
 
-![Fortis Studio](docs/assets/fortis_studio_logo.jpg)
+**Implements:** REUSE · SPDX 2.1 · CycloneDX 1.6 · CFF 1.2.0 · OpenSSF Best Practices (passing)
+
+**Practices:** typed (mypy strict) · tested with 100 % statement and branch coverage · CodeQL · Bandit · Gitleaks · dependency-audited · hash-locked dependencies · independently reviewed. Details in [PRACTICES.md](PRACTICES.md); full statement with evidence in [COMPLIANCE.md](COMPLIANCE.md).
+<!-- standards:end -->
+
+<p align="center">
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/protoscience_logo.png" height="44" alt="PROTOSCIENCE">
+  </a>
+  <br><br>
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/brand/anulum_aaa_transparent.png" height="70" alt="ANULUM">
+  </a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.anulum.li">
+    <img src="docs/assets/fortis_studio_logo.jpg" height="70" alt="Fortis Studio">
+  </a>
+  <br>
+  <em>Developed by <a href="https://www.anulum.li">ANULUM</a> / Fortis Studio under PROTOSCIENCE</em>
+</p>
 
 ## Text and data mining reservation
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
