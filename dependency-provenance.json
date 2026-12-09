@@ -3416,8 +3416,8 @@
     {
       "active_dependencies": [],
       "active_extras": [],
-      "installed_metadata_path": "types_markdown-3.11.4.20261128.dist-info/METADATA",
-      "installed_metadata_sha256": "2180bfabae21894d46cbc22af762bdefbc2ebbad2d5c2acf842abb19d99b33df",
+      "installed_metadata_path": "types_markdown-3.11.4.20261206.dist-info/METADATA",
+      "installed_metadata_sha256": "066f25afac5df134882f6e1cfa8f8f96e2853387d44aae48ab74efb1ad5a32ca",
       "licence_classifiers": [],
       "licence_expression": "Apache-2.0",
       "licence_label": null,
@@ -3427,14 +3427,14 @@
       "requires_python": ">=3.10",
       "role": "direct",
       "source_artifact": {
-        "bytes": 26504,
-        "filename": "types_markdown-3.11.4.20261128-py3-none-any.whl",
+        "bytes": 26534,
+        "filename": "types_markdown-3.11.4.20261206-py3-none-any.whl",
         "kind": "bdist_wheel",
-        "sha256": "15b87bcd26fcedece048eee1146e419222df5176111f5e5c760005c8bcbab317",
-        "url": "https://files.pythonhosted.org/packages/76/d1/0a036be40b5fea97b8c1559dc583619740557835d97e4e71f06fb9b5c6dc/types_markdown-3.11.4.20261128-py3-none-any.whl"
+        "sha256": "b876ec199dfa6625f81de9169467c09a1dbd74608ab258bf6d3f4ad6deab7e20",
+        "url": "https://files.pythonhosted.org/packages/3f/db/ab7480ff2245b77db39f681d7da2599f3d8e1fcf05ddf91fb5bfb08792ec/types_markdown-3.11.4.20261206-py3-none-any.whl"
       },
-      "source_metadata_observation_sha256": "b06e0cb3349e24a17e91e20b55cc7d0dbff5dfafe6b6d816c60f3ceeac213442",
-      "version": "3.11.4.20261128"
+      "source_metadata_observation_sha256": "13892446c29cebcc79760e454919355e33b7da40e65c85d3f1a003dc02f54994",
+      "version": "3.11.4.20261206"
     },
     {
       "active_dependencies": [],
@@ -3776,8 +3776,8 @@
       "Makefile": "a64289020fba80d46eada16bcf37b557296e741f1c110a0b5ece18816c48e3f4",
       "native-tool-provenance.json": "c15df52d23ca53c9f71773c43c10b529bc995880fe0dda3e1aa858fb0edbb502",
       "pyproject.toml": "a11f06952324068406353eeb251f9ba4f46ad1c4886acb925547daa7ad8e2856",
-      "requirements-dev.in": "753eac49b6600a187ec50cfe6655054f240d15e6390499a0b0fad658fd2d4052",
-      "requirements-dev.txt": "bf68ca8fedff4cd3d614bff467203c5440bf871d356e59bd6dae9725e6767cfe",
+      "requirements-dev.in": "5440f9b46effac82a126a835a07f4677f201a326007715b61123424b90f2e044",
+      "requirements-dev.txt": "c3c395a5a038b45f70a736753293c74a919f03a08258de92f96ed9d0e2c62c7c",
       "requirements-rejection.in": "441384e754676160a164dcf2be2f2b17b6649323ecec81fce51c8e9772e77f23",
       "requirements-rejection.txt": "c4dcd3060cbd8badb087d06564e396aaea979215a22a63f5c21ef8d226e90372",
       "workflow-provenance.json": "c5b7fe8ab4cb68fb170e10ff36310ad9543080499be6ad4209ea58160c8cfcbc"
@@ -3838,7 +3838,7 @@
       "msgpack-1.2.3.dist-info/METADATA": "f47c09192e9f4f81b8b4a63979473a13f7a63c67dcdc41be2e0f97353a9dc5b4",
       "cachecontrol-0.14.4.dist-info/METADATA": "a3b797a601ffe3505ce4b0c635363ccf26a9959f2490e902f841a4b5996b5cc4",
       "tomli_w-1.2.0.dist-info/METADATA": "66e81ac2e41775b5ebddcfbb9f4ae77158e4c5739fd52d231e14f2fffda9c8de",
-      "types_markdown-3.11.4.20261128.dist-info/METADATA": "2180bfabae21894d46cbc22af762bdefbc2ebbad2d5c2acf842abb19d99b33df",
+      "types_markdown-3.11.4.20261206.dist-info/METADATA": "066f25afac5df134882f6e1cfa8f8f96e2853387d44aae48ab74efb1ad5a32ca",
       "uri_template-1.3.0.dist-info/METADATA": "3a8c53a915e5755c13b09faa29a4211fcff0c6ee188a169fc02cc092d89f46bc",
       "pre_commit-4.7.0.dist-info/METADATA": "6e8ac1ff53ee27dde25df4f3fbccdb4c2f869c06215b28e21f4a85249f1d507a",
       "isoduration-20.11.0.dist-info/METADATA": "440045201154827793cad24bafbd54deca6800819259e3b17f6edbc06ca7b56b",
