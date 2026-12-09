@@ -20,6 +20,7 @@ CIRCUIT-FLOW — repository foundation
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL_v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![REUSE status](https://api.reuse.software/badge/github.com/anulum/circuit-flow)](https://api.reuse.software/info/github.com/anulum/circuit-flow)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/17583/badge)](https://www.bestpractices.dev/projects/17583)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24983918.svg)](https://doi.org/10.5281/zenodo.24983918)
 
 Circuit Flow is being built as the single directed-acyclic-graph dispatcher of the circuit platform. It plans and observes multi-step runs, executes deterministic no-model reference paths, quarantines crashes, re-verifies merged design branches and emits provenance-complete learning records without knowing any board, process design kit or domain solver physics. This checkout contains repository validation tooling and documentation only. Full foundation qualification is in progress. There is no installed flow dispatcher, run-observation recorder, crash-quarantine runner or qualified record schema.
 
@@ -87,7 +88,7 @@ Every future domain artefact will carry the platform's common provenance envelop
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
 
 **Not claimed:**
-- a hosted service, released package or DOI;
+- a hosted service or released package;
 - a performed simulation, hardware measurement or sign-off verdict.
 
 ## Licence
