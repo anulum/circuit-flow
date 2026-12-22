@@ -24,7 +24,7 @@ LIFECYCLE = "public_repository"
 PUBLIC_REMOTE = "https://github.com/anulum/circuit-flow"
 PROFILE_SHA256 = "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c"
 STANDARD_SHA256 = "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
-LOCK_SHA256 = "2da38c30d464788b0db41deb5799cca0a9b4b19e4db382f473a1681d31ffd943"
+LOCK_SHA256 = "d9f85f947dd22e908aa5ae97c0481134bfdc1650792aa53a63616bba56147fcd"
 MAX_INPUT_BYTES = 1_048_576
 #: The record schemas this repository owns and byte-hosts with passing golden witnesses: structural
 #: qualification of the wire bytes, not runtime evidence.

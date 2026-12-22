@@ -17,9 +17,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 MAX_BYTES = 2_097_152
+#: Path of the published documentation on its host, as site_url in mkdocs.yml gives it.
+SITE_PATH = "/circuit-flow/"
 SELECTED_INPUTS = {
-    "mkdocs.yml": "00d15c320bee29a4a715434a92187b340fbb5e1f3e6dd328b1a0ba9b92565af6",
-    "tools/documentation_hooks.py": "f3acbe442ada12336cf44bbc4490b928060800296123536fb7b65cfc8cc27fbf",
+    "mkdocs.yml": "224a26a036c624092983f6c3b1d8101ef6f3e292fa3c97d9a2a9bfb2806834f2",
+    "tools/documentation_hooks.py": "742622d0f9a8caddf757bc639e3c42fa8ce1ba444ddd9c39c29fd1a6082b8462",
     "CITATION.cff": "df1b40dd4952c642b0827dd659a82b2996b4efe119b27dad9c34fb8dbd0be6b1",
     ".zenodo.json": "e8e27b37c50d67855f64b84090829b66d555041159edec449807d49863e743d4",
 }
@@ -64,6 +66,8 @@ API_MODULES = frozenset(
         "workflow_rules",
         "workflow_yaml",
         "check_documentation",
+        "check_accessibility",
+        "command_runner",
         "documentation_html",
         "documentation_policy",
         "documentation_hooks",
