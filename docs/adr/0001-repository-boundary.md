@@ -17,6 +17,7 @@ If the workflow scheduler imported process design kits, board definitions or dom
 ## Decision
 
 **What Circuit Flow owns:**
+
 - run plan;
 - run observation;
 - design-step learning record;
@@ -41,6 +42,7 @@ If the workflow scheduler imported process design kits, board definitions or dom
 **What it cannot qualify:** unimplemented schemas, solvers, hardware or sign-off verdicts.
 
 **Architectural consequences:**
+
 - Circuit Flow imports only Circuit Core and dispatches domain steps solely through registered operation profiles;
 - branch-merge re-verification, crash quarantine, deterministic reference runs and learning-record provenance are enforced once in one dispatcher;
 - training and promotion stay cleanly separated in DIRECTOR-AI.

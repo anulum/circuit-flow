@@ -17,12 +17,14 @@ This checkout's repository foundation is under qualification. Another repository
 The binding to the evidence-manifest spine is documentation and a guard on spine ids; no spine record is qualified here.
 
 **Not qualified here:**
+
 - DAG dispatch, crash quarantine or merge re-verification;
 - lineage withdrawal or custody integration.
 
 ## Maintained scope
 
 The Python repository controls and their dedicated tests are enrolled in:
+
 - Ruff linting and formatting;
 - strict mypy;
 - native NumPy-style documentation;
@@ -47,6 +49,7 @@ The Python repository controls and their dedicated tests are enrolled in:
 - **Workflows.** A static workflow policy check is not hosted execution.
 
 **The maintained repository controls do not establish:**
+
 - domain correctness or physical sign-off;
 - a release or DOI;
 - hosted acceptance.

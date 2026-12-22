@@ -23,12 +23,14 @@ Foundation qualification is in progress.
 ## Future domain inputs
 
 **Supplied data, with no authority.** The following inputs are treated strictly as supplied data:
+
 - run plans and branch topologies;
 - step exit codes, logs and resource observations;
 - operator context digests and tool outputs;
 - withdrawal notices.
 
 They grant no authority to:
+
 - bypass Circuit Core admission or equipment clamps;
 - train or promote a model;
 - merge concurrent design branches without full re-verification;

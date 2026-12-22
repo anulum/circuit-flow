@@ -13,6 +13,7 @@ CIRCUIT-FLOW — repository foundation
 ## Current foundation
 
 **Being qualified:**
+
 - repository identity and legal texts;
 - architecture and governance;
 - native documentation;
@@ -28,12 +29,14 @@ CIRCUIT-FLOW — repository foundation
 4. **Design-step learning-record emission and seven-cause withdrawal lineage hooks** against sealed-custody interfaces.
 
 **Enrolled with every implementation change:**
+
 - strict native typing and linting;
 - native documentation;
 - meaningful statement and branch coverage;
 - affected boundary tests and benchmarks.
 
 **Requires its own evidence and explicit approval:**
+
 - activating AI-assisted flow steps;
 - any off-premises compute dispatch;
 - public activation and release.

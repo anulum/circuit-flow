@@ -31,6 +31,7 @@ Circuit Flow is part of the **SC Neuromorphic Computing Systems** group (SC-NEUR
 </p>
 
 **What does not exist yet:**
+
 - a graph scheduler, branch-merge runner or crash-quarantine engine;
 - a learning-record emitter or lineage query tool;
 - a registered runtime record schema.
@@ -61,6 +62,7 @@ Circuit Flow is part of the **SC Neuromorphic Computing Systems** group (SC-NEUR
 **Capability registration and handoffs:** Registers as the platform's single workflow dispatcher with Circuit Core, connects over registered interfaces to Evidence Manifest Toolkit, Experiment Ledger, Neuro Evidence Bench, Bitstream Evidence CI and SYNAPSE-CHANNEL, and serves compiler and studio flow requests.
 
 **Explicit non-claims and operating boundaries:**
+
 - It imports only Circuit Core — zero Circuit Technology or domain-solver packages — and contains no board, process-design-kit or physics code.
 - It never trains, fine-tunes or promotes a machine-learning model.
 - Every flow executes deterministically on its no-model reference path when no model is promoted or when a model service is unavailable.
@@ -68,6 +70,7 @@ Circuit Flow is part of the **SC Neuromorphic Computing Systems** group (SC-NEUR
 ## Current tooling
 
 Repository controls inspect:
+
 - metadata and source attribution;
 - workflows and dependency alignment;
 - native documentation and repository inventory;
@@ -88,6 +91,7 @@ Every future domain artefact will carry the platform's common provenance envelop
 Read [Architecture](ARCHITECTURE.md), [support](SUPPORT.md), [security reporting](SECURITY.md) and [citation metadata](CITATION.cff).
 
 **Not claimed:**
+
 - a hosted service or released package;
 - a performed simulation, hardware measurement or sign-off verdict.
 
@@ -121,6 +125,7 @@ Source is licensed under [AGPL-3.0-or-later](LICENSE). A commercial licence is a
 </p>
 
 ## Text and data mining reservation
+
 The rightsholder, Miroslav Šotek (ANULUM), expressly reserves the use of the
 works in this repository for text and data mining, including the collection of
 this content for, and its use in, training, fine-tuning or evaluating machine
