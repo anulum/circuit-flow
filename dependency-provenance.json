@@ -3974,8 +3974,8 @@
       "pyproject.toml": "47c0b95de0839a0c8e5d53748c02b58b17bf44f2f724047fef46f6df889e6273",
       "requirements-dev.in": "1f9150316cd5352d753c9cad4391bc09cb4cb00ba46ffdc812357e13da558d7d",
       "requirements-dev.txt": "d9f85f947dd22e908aa5ae97c0481134bfdc1650792aa53a63616bba56147fcd",
-      "requirements-rejection.in": "441384e754676160a164dcf2be2f2b17b6649323ecec81fce51c8e9772e77f23",
-      "requirements-rejection.txt": "c4dcd3060cbd8badb087d06564e396aaea979215a22a63f5c21ef8d226e90372",
+      "requirements-rejection.in": "5cfb3e1b5fb583cebe5ad41fc2dea9ce2d7d4fc7c9591309ce5a6135e6c8f1e2",
+      "requirements-rejection.txt": "9d39bf74f1d8809631162afcb4a1b0e127c306273d81b2c39c77decc2a91032c",
       "workflow-provenance.json": "12fc793eeca2c224c0807f8f5ef50024bda4e01579429b02cf63dc9bc9c76daa"
     },
     "installed_metadata_sha256": {
