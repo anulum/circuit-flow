@@ -124,7 +124,9 @@ Validate one record file against one hosted schema:
 The command prints one canonical JSON object and exits 0 for a valid record, 1 for an invalid one, 2 for a usage
 error (an unknown or vendor schema id included) and 3 when a pinned schema is missing, altered or misnamed. It has no
 help option, and it reads at most one byte beyond the 4 MiB bound. A parse failure or a bound overrun is one issue at
-the root; a schema failure names its keyword and its keyword path through the pinned schemas.
+the root; a schema failure names its keyword and its keyword path through the pinned schemas. A pattern ends where
+the text ends, also in the copied manifest schema, which writes that end as `$`: a digest or a length with a line
+feed behind it is refused.
 
 Each hosted schema's golden witnesses are in `tests/fixtures/<id>.golden_cases.json`, each case with the exact
 issues it yields: 8 admitted forms and 37 refusals for the run plan, 11 and 33 for the run observation, 16 and 48 for the design-step learning record. A valid record is structurally admissible only:
