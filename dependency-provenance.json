@@ -1692,7 +1692,7 @@
         {
           "requirement": "pymdown-extensions>=11.0.1",
           "selected_name": "pymdown-extensions",
-          "selected_version": "14.0.1"
+          "selected_version": "14.1"
         },
         {
           "requirement": "requests>=2.33.0",
@@ -1796,7 +1796,7 @@
         {
           "requirement": "pymdown-extensions>=6.3",
           "selected_name": "pymdown-extensions",
-          "selected_version": "14.0.1"
+          "selected_version": "14.1"
         }
       ],
       "active_extras": [],
@@ -2522,8 +2522,8 @@
         }
       ],
       "active_extras": [],
-      "installed_metadata_path": "pymdown_extensions-14.0.1.dist-info/METADATA",
-      "installed_metadata_sha256": "f6426fb56539a16979021e20c88ee897a14e32b7d76c1d01c2ad92716b9a486c",
+      "installed_metadata_path": "pymdown_extensions-14.1.dist-info/METADATA",
+      "installed_metadata_sha256": "c5d3cfecac82907abc626baf71d36ef6b84ebe8d69ebd1f462b6fe97c510af94",
       "licence_classifiers": [
         "License :: OSI Approved :: MIT License"
       ],
@@ -2539,14 +2539,14 @@
       "requires_python": ">=3.11.5",
       "role": "transitive",
       "source_artifact": {
-        "bytes": 292885,
-        "filename": "pymdown_extensions-14.0.1-py3-none-any.whl",
+        "bytes": 302334,
+        "filename": "pymdown_extensions-14.1-py3-none-any.whl",
         "kind": "bdist_wheel",
-        "sha256": "1b55d280bae14180ff4f1322202419b21c9d3e3884a61685cbba3ccb16983c83",
-        "url": "https://files.pythonhosted.org/packages/a9/74/1a80db76ce469775a07a1439a0c62d9a950e670319e28905972cc60e4b07/pymdown_extensions-14.0.1-py3-none-any.whl"
+        "sha256": "b2807d66b11fe7d0f870c0e1a599146c7aeec48799506b871968fcba508ce665",
+        "url": "https://files.pythonhosted.org/packages/11/d5/db45efb6591e5a8c88c17b465df5de845c20341cfc3a706b2c00f7080324/pymdown_extensions-14.1-py3-none-any.whl"
       },
-      "source_metadata_observation_sha256": "b1840e3fb4dd5efae26140f6c7c0c969fb4b855fcd458316c92c99de2f8f4d55",
-      "version": "14.0.1"
+      "source_metadata_observation_sha256": "1f8a2d288d9f87d67cb49a2dd00ce4faef63f2be1fcf35835ae9f8f37eb55b41",
+      "version": "14.1"
     },
     {
       "active_dependencies": [],
@@ -3973,7 +3973,7 @@
       "native-tool-provenance.json": "0a92a555c3ec3bd3a62bd77be152f5ff4aa4c847d078789888788ea2243a8691",
       "pyproject.toml": "47c0b95de0839a0c8e5d53748c02b58b17bf44f2f724047fef46f6df889e6273",
       "requirements-dev.in": "18a92e889c2c85602d742887f6e0ac2cb71c02f5b2b41cd63316169e0e17c46b",
-      "requirements-dev.txt": "1017f4b01f9a7303abfd073931848b1d3873277f30f9d32bb4f67da8b64a7bb1",
+      "requirements-dev.txt": "c99e3cea4da4cb71f73ae7245f630c07797e39c61185bae23b2c0f5c905bcc9a",
       "requirements-rejection.in": "baa2726d3aaaec8f848424f123a01f00906ec99db5a80e73fca58d2c15dd3018",
       "requirements-rejection.txt": "f10e94276b043cc83edf15ea4f4ccbd9de5e42c0a2d79f5cf4fcbcabbee0c10f",
       "workflow-provenance.json": "12fc793eeca2c224c0807f8f5ef50024bda4e01579429b02cf63dc9bc9c76daa"
@@ -4044,7 +4044,7 @@
       "markdown_it_py-4.4.0.dist-info/METADATA": "6d6998affd79e1e66d2f9c625bdaecd16dd1092ac3d415420bafc7a2ce981761",
       "watchdog-7.1.1.dist-info/METADATA": "f96d72e98e45da68e77ae7e865466ce36ab81cc623007eeb58b394ec9ca1887c",
       "pyyaml_env_tag-1.1.dist-info/METADATA": "ac57cea03088ce5f4a0e1eb6d4668fa49745492daa228d046e98b1a9813c7872",
-      "pymdown_extensions-14.0.1.dist-info/METADATA": "f6426fb56539a16979021e20c88ee897a14e32b7d76c1d01c2ad92716b9a486c",
+      "pymdown_extensions-14.1.dist-info/METADATA": "c5d3cfecac82907abc626baf71d36ef6b84ebe8d69ebd1f462b6fe97c510af94",
       "urllib3-2.8.1.dist-info/METADATA": "8d8b17e8dc39bab931424002d4d59ebdb82dd623f177a5971710c911baa90e6d",
       "babel-2.19.0.dist-info/METADATA": "b5d8437153fa57ba2af8ede4252955e84dea502346fcf853fb26f2fd367f7ea5",
       "pyyaml-6.0.5.dist-info/METADATA": "a1784fe204710a47f24ede2e0416a0a809f65d254aa8ed3b21cd125cbab5164a",
