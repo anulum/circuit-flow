@@ -1058,7 +1058,7 @@
         {
           "requirement": "webcolors>=24.6.0; extra == 'format-nongpl'",
           "selected_name": "webcolors",
-          "selected_version": "26.12.0"
+          "selected_version": "26.12.1"
         }
       ],
       "active_extras": [
@@ -3845,8 +3845,8 @@
     {
       "active_dependencies": [],
       "active_extras": [],
-      "installed_metadata_path": "webcolors-26.12.0.dist-info/METADATA",
-      "installed_metadata_sha256": "31608d413ec5d704b099a9548349ab0e1763845dec69b981feafda71a6a90d86",
+      "installed_metadata_path": "webcolors-26.12.1.dist-info/METADATA",
+      "installed_metadata_sha256": "5516cd67c57d5f266d5e34449dc601c7c3ef6eb0f88957a058880e0a6ed0368b",
       "licence_classifiers": [
         "License :: OSI Approved :: BSD License"
       ],
@@ -3858,14 +3858,14 @@
       "requires_python": ">=3.11",
       "role": "transitive",
       "source_artifact": {
-        "bytes": 16560,
-        "filename": "webcolors-26.12.0-py3-none-any.whl",
+        "bytes": 16541,
+        "filename": "webcolors-26.12.1-py3-none-any.whl",
         "kind": "bdist_wheel",
-        "sha256": "dfc3030135848330f096f3a126b0666aa3cb25ba7c2cbd65a49e58f5f76eb3ea",
-        "url": "https://files.pythonhosted.org/packages/c7/d9/b46dcbf5e267c194ed17e37cca85a67ff6cdaf5e885a403293376e8d4ab8/webcolors-26.12.0-py3-none-any.whl"
+        "sha256": "ebe6cfbd9bf586f2f5c5a8e6708655955292c71f55adbaaa22a200522fa0eab4",
+        "url": "https://files.pythonhosted.org/packages/f7/23/5f3e4e80575f156b7a286e4309e9de0d2a70421e994d62a647856336368b/webcolors-26.12.1-py3-none-any.whl"
       },
-      "source_metadata_observation_sha256": "3ca2b54255a6e4557ca8dc4e1c1457e2ef4228f946e4256053fbf12bd8f71490",
-      "version": "26.12.0"
+      "source_metadata_observation_sha256": "8188d1b4bbcf81b4bcdc279ceda03140d0aef248c91d330bcf0a468c219455a6",
+      "version": "26.12.1"
     },
     {
       "active_dependencies": [
@@ -3973,7 +3973,7 @@
       "native-tool-provenance.json": "0a92a555c3ec3bd3a62bd77be152f5ff4aa4c847d078789888788ea2243a8691",
       "pyproject.toml": "47c0b95de0839a0c8e5d53748c02b58b17bf44f2f724047fef46f6df889e6273",
       "requirements-dev.in": "18a92e889c2c85602d742887f6e0ac2cb71c02f5b2b41cd63316169e0e17c46b",
-      "requirements-dev.txt": "11dd92aa41e7ce62a239bf6d22f92f2f32a3434507bca32052355a02b93a3f98",
+      "requirements-dev.txt": "1017f4b01f9a7303abfd073931848b1d3873277f30f9d32bb4f67da8b64a7bb1",
       "requirements-rejection.in": "baa2726d3aaaec8f848424f123a01f00906ec99db5a80e73fca58d2c15dd3018",
       "requirements-rejection.txt": "f10e94276b043cc83edf15ea4f4ccbd9de5e42c0a2d79f5cf4fcbcabbee0c10f",
       "workflow-provenance.json": "12fc793eeca2c224c0807f8f5ef50024bda4e01579429b02cf63dc9bc9c76daa"
@@ -4003,7 +4003,7 @@
       "ghp_import-2.1.0.dist-info/METADATA": "3c2ad89834c9d978c8b94918337dddd6df05bdaf79486d94a61bcdfadf5beb2f",
       "referencing-0.37.0.dist-info/METADATA": "c93b00e6ab1524fd60848376604c189a114374776475c25a31d57be47b29de6a",
       "distlib-0.4.5.dist-info/METADATA": "ccd3b5bc020e62c686772dda62d9ee07de1cbbf6b52a4a00ca921efc3a05d792",
-      "webcolors-26.12.0.dist-info/METADATA": "31608d413ec5d704b099a9548349ab0e1763845dec69b981feafda71a6a90d86",
+      "webcolors-26.12.1.dist-info/METADATA": "5516cd67c57d5f266d5e34449dc601c7c3ef6eb0f88957a058880e0a6ed0368b",
       "lark-1.3.1.dist-info/METADATA": "730d3f056045a9096bc0a65e4faccae53fe7f3634055174d4b8245cd19cb4cde",
       "sortedcontainers-2.4.0.dist-info/METADATA": "eedf115109e215001e904da0882851beae50b03c0b0161a8b9e74b7cfd679473",
       "reuse-6.3.0.dist-info/METADATA": "a8e3c76cf70a11c555b7cb9e182e4fa83fdd927a1b5ea865cbd187c673fdafc7",
