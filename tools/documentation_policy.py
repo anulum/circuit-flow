@@ -21,7 +21,7 @@ MAX_BYTES = 2_097_152
 SITE_PATH = "/circuit-flow/"
 SELECTED_INPUTS = {
     "mkdocs.yml": "224a26a036c624092983f6c3b1d8101ef6f3e292fa3c97d9a2a9bfb2806834f2",
-    "tools/documentation_hooks.py": "742622d0f9a8caddf757bc639e3c42fa8ce1ba444ddd9c39c29fd1a6082b8462",
+    "tools/documentation_hooks.py": "5d79aa5e3e923ceab2194739e15f425ea5a6a008034ebe2dbbd9eba3cb7c71bc",
     "CITATION.cff": "df1b40dd4952c642b0827dd659a82b2996b4efe119b27dad9c34fb8dbd0be6b1",
     ".zenodo.json": "e8e27b37c50d67855f64b84090829b66d555041159edec449807d49863e743d4",
 }
@@ -186,7 +186,7 @@ def validate_documentation_configuration(root: Path) -> DocumentationReport:
 
     Parameters
     ----------
-    root : pathlib.Path
+    root : Path
         Caller-selected checkout; no builder or documented module is invoked.
 
     Returns
