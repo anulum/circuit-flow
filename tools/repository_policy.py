@@ -121,6 +121,7 @@ REQUIRED_PATHS = frozenset(
         "docs/evidence-manifest-binding.md",
         "docs/index.md",
         "docs/validation-tooling.md",
+        "tests/conftest.py",
         "tests/test_repository_metadata.py",
         "tests/test_source_provenance.py",
         "tests/test_workflow_policy.py",
